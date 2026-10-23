@@ -1,0 +1,375 @@
+# Build Log
+
+Notes for the article. Write in it **right after** each work session, while you still remember the details. Short notes are fine; they don't need to be polished.
+
+> **Tips**
+> - Save photos as `photos/<phase>_<short-description>.jpg` (for example `photos/P1_parts-laid-out.jpg`).
+> - Take "before" and "after" photos, and photograph failures too. Mistakes make good article material.
+> - Write down exact numbers: settings, measurements, times, costs.
+
+---
+
+## Article outline
+
+1. **Hook:** A broken 3D printer becomes a robot that writes in my handwriting
+2. **Why:** The Kobra Go's bed broke, I had a pile of parts and a deadline (Dec 12)
+3. **Choosing a design:** rebuilding the Kobra as a plotter vs. the LY Drawbot vs. the Writing Machine V2.0, and why V2.0 won (A4, reuses V-slot parts, I couldn't remember how to put the printer back together)
+4. **Salvage:** what I reused and what I bought (cost comparison table)
+5. **Build:** printing → electronics → assembly → wiring
+6. **Calibration and first plot**
+7. **The font:** why a plotter needs a single-stroke font, and my process
+8. **Results:** the final piece
+9. **Lessons, what I'd change, what's next**
+
+---
+
+## Project summary (fill in at the end)
+
+| | |
+|---|---|
+| Total time spent | |
+| Total cost | |
+| Kobra parts reused | |
+| Total print time / filament used | |
+| Drawing area achieved | |
+| Max reliable speed | |
+| Best pen | |
+
+---
+
+<!-- Copy this template for every phase -->
+
+## P0 — Planning & sourcing
+
+**Dates:** 2026-10-22 → &nbsp;&nbsp; **Time spent:** &nbsp;&nbsp; **Cost this phase:**
+
+**Goal:**
+
+**What I did:**
+- 2026-10-22: Wrote the plan. Looked at three options: rebuilding the Kobra as a flatbed plotter, the LY Drawbot (CoreXY with rods), and the Writing Machine V2.0 (V-slot). Chose V2.0 because it plots A4 and reuses the Kobra's extrusions, wheels, belts and motors, and because I couldn't remember how to put the printer back together.
+-
+
+**Problems & fixes:**
+| Problem | Cause | Fix |
+|---|---|---|
+| | | |
+
+**Decisions & why:**
+-
+
+**Numbers / settings:**
+-
+
+**Photos / videos:**
+- [ ]
+
+**What I learned:**
+-
+
+**Quote for the article:** (one sentence about how this phase felt)
+>
+
+---
+
+## P1 — Teardown inventory & salvage
+
+**Dates:** &nbsp;&nbsp; **Time spent:** &nbsp;&nbsp; **Cost this phase:**
+
+**Goal:**
+
+**What I did:**
+-
+
+**Inventory result:**
+| Part | Count | Condition | Used in plotter? |
+|---|---|---|---|
+| | | | |
+
+**Problems & fixes:**
+| Problem | Cause | Fix |
+|---|---|---|
+| | | |
+
+**Decisions & why:**
+-
+
+**Photos / videos:**
+- [ ] All parts laid out
+
+**What I learned:**
+-
+
+**Quote for the article:**
+>
+
+---
+
+## P2 — 3D printing
+
+**Dates:** &nbsp;&nbsp; **Time spent:** &nbsp;&nbsp; **Cost this phase:**
+
+**Goal:**
+
+**What I did:**
+-
+
+**Print log:**
+| Part | Qty | Material | Settings | Print time | Result / reprint? |
+|---|---|---|---|---|---|
+| | | | | | |
+
+**Problems & fixes:**
+| Problem | Cause | Fix |
+|---|---|---|
+| | | |
+
+**Decisions & why:**
+-
+
+**Photos / videos:**
+- [ ] All printed parts together
+
+**What I learned:**
+-
+
+**Quote for the article:**
+>
+
+---
+
+## P3 — Electronics bench test & firmware
+
+**Dates:** &nbsp;&nbsp; **Time spent:** &nbsp;&nbsp; **Cost this phase:**
+
+**Goal:**
+
+**What I did:**
+-
+
+**Settings:**
+| Item | Value |
+|---|---|
+| Firmware / version | |
+| Microstepping | |
+| Vref X / Y | |
+| Supply voltage | |
+| Servo pen-up / pen-down command | |
+
+**GRBL `$$` dump:**
+```
+(paste here)
+```
+
+**Problems & fixes:**
+| Problem | Cause | Fix |
+|---|---|---|
+| | | |
+
+**Decisions & why:**
+-
+
+**Photos / videos:**
+- [ ] Bench setup
+
+**What I learned:**
+-
+
+**Quote for the article:**
+>
+
+---
+
+## P4 — Mechanical assembly
+
+**Dates:** &nbsp;&nbsp; **Time spent:** &nbsp;&nbsp; **Cost this phase:**
+
+**Goal:**
+
+**What I did:**
+-
+
+**Problems & fixes:**
+| Problem | Cause | Fix |
+|---|---|---|
+| | | |
+
+**Decisions & why:**
+-
+
+**Photos / videos:**
+- [ ] Assembly in progress
+- [ ] Frame complete
+
+**What I learned:**
+-
+
+**Quote for the article:**
+>
+
+---
+
+## P5 — Wiring & integration
+
+**Dates:** &nbsp;&nbsp; **Time spent:** &nbsp;&nbsp; **Cost this phase:**
+
+**Goal:**
+
+**What I did:**
+-
+
+**Wiring map:**
+| Component | Shield connector | Notes |
+|---|---|---|
+| X motor | | |
+| Y motor | | |
+| Servo | | |
+| Endstops | | |
+| Power | | |
+
+**Problems & fixes:**
+| Problem | Cause | Fix |
+|---|---|---|
+| | | |
+
+**Photos / videos:**
+- [ ] Wiring close-up
+
+**What I learned:**
+-
+
+**Quote for the article:**
+>
+
+---
+
+## P6 — Calibration & first plot
+
+**Dates:** &nbsp;&nbsp; **Time spent:** &nbsp;&nbsp; **Cost this phase:**
+
+**Goal:**
+
+**Calibration:**
+| Axis | Commanded | Measured | Old steps/mm | New steps/mm |
+|---|---|---|---|---|
+| X | 100 mm | | | |
+| Y | 100 mm | | | |
+
+| Setting | Value |
+|---|---|
+| Max speed X / Y | |
+| Acceleration X / Y | |
+| Travel X / Y | |
+| Pen up / down | |
+
+**First plot:** date: &nbsp;&nbsp; what it drew: &nbsp;&nbsp; how it turned out:
+
+**Problems & fixes:**
+| Problem | Cause | Fix |
+|---|---|---|
+| | | |
+
+**Photos / videos:**
+- [ ] 🎯 First plot (video!)
+
+**What I learned:**
+-
+
+**Quote for the article:**
+>
+
+---
+
+## P7 — Software pipeline
+
+**Dates:** &nbsp;&nbsp; **Time spent:** &nbsp;&nbsp; **Cost this phase:**
+
+**Goal:**
+
+**Workflow:**
+```
+(commands / steps used)
+```
+
+**Pen tests:**
+| Pen | Speed | Pen pressure | Result |
+|---|---|---|---|
+| | | | |
+
+**Problems & fixes:**
+| Problem | Cause | Fix |
+|---|---|---|
+| | | |
+
+**Photos / videos:**
+- [ ] Pen test sheet
+
+**What I learned:**
+-
+
+**Quote for the article:**
+>
+
+---
+
+## F1–F5 — Handwriting font
+
+**Dates:** &nbsp;&nbsp; **Time spent:**
+
+**Goal:** A single-stroke font from my own handwriting that the plotter can write with.
+
+**What I did (per sub-phase):**
+- F1 Template:
+- F2 Handwriting & scan:
+- F3 Vectorizing:
+- F4 Building the font:
+- F5 Plotter integration:
+
+**Tools used:**
+-
+
+**Characters done:** ___ / ___ &nbsp;&nbsp; **Alternates per letter:**
+
+**Problems & fixes:**
+| Problem | Cause | Fix |
+|---|---|---|
+| | | |
+
+**Photos / videos:**
+- [ ] Filled template
+- [ ] Side by side: my handwriting vs. the plotter's
+- [ ] Plotter writing in my font (video!)
+
+**What I learned:**
+-
+
+**Quote for the article:**
+>
+
+---
+
+## P8 — Final testing & showcase
+
+**Dates:** &nbsp;&nbsp; **Time spent:** &nbsp;&nbsp; **Cost this phase:**
+
+**Reliability test:** duration: &nbsp;&nbsp; problems found:
+
+**Final piece:**
+
+**Problems & fixes:**
+| Problem | Cause | Fix |
+|---|---|---|
+| | | |
+
+**Photos / videos:**
+- [ ] Final piece
+- [ ] Timelapse
+- [ ] Machine "glamour shot"
+
+**What I'd do differently:**
+-
+
+**What's next:** (multicolor? bigger area? laser module?)
+-
+
+**Quote for the article:**
+>
