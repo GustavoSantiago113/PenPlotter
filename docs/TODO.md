@@ -9,23 +9,23 @@ The phases match [TIMELINE.md](TIMELINE.md). After each phase, write it up in [B
 ## P0 — Planning & sourcing
 - [x] Choose a design: Writing Machine V2.0 (A4, V-slot, reuses Kobra parts)
 - [x] Check that the Kobra extrusion lengths work
-- [ ] Buy and download the model files (STL, STEP, F3D, GRBL firmware)
-- [ ] Read all the documentation in the files: BOM, assembly instructions, wiring diagram
-- [ ] Fill in [BOM.md](BOM.md): mark each part as have or buy, and check every link
+- [x] Buy and download the model files (STL, STEP, F3D, GRBL firmware)
+- [X] Read all the documentation in the files: BOM, assembly instructions, wiring diagram
+- [X] Fill in [BOM.md](BOM.md): mark each part as have or buy, and check every link
 - [ ] **Order all the 🛒 parts** (by Oct 26)
 - [ ] Write down the expected delivery dates in TIMELINE.md
 
 ## P1 — Teardown inventory & salvage
-- [ ] Lay out all the Kobra parts and photograph them (for the article)
-- [ ] Count: motors, extrusions (measure them), V-wheels, eccentric spacers, pulleys, idlers, belts (measure them), T-nuts, screws by size, endstops
-- [ ] Check the condition: wheels (no flat spots), belts (no frayed teeth), motors turn smoothly
-- [ ] Label the motor cables
-- [ ] Sort the screws into bags or a box
-- [ ] Update the BOM status column
+- [X] Lay out all the Kobra parts and photograph them (for the article)
+- [X] Count: motors, extrusions (measure them), V-wheels, eccentric spacers, pulleys, idlers, belts (measure them), T-nuts, screws by size, endstops
+- [X] Check the condition: wheels (no flat spots), belts (no frayed teeth), motors turn smoothly
+- [X] Label the motor cables
+- [X] Sort the screws into bags or a box
+- [X] Update the BOM status column
 
 ## P2 — 3D printing
 - [ ] List every STL with its quantity and estimated print time
-- [ ] Choose a material (PETG for stiffness, or PLA) and settings (walls, infill)
+- [X] Choose a material (PETG for stiffness, or PLA) and settings (walls, infill)
 - [ ] Print a test part and check that it fits the extrusions and wheels
 - [ ] Print all the structural parts
 - [ ] Print the pen holder and pen lifter (the V2 lifter is said to be fiddly, so be ready to change it)

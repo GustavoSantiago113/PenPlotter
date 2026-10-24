@@ -41,66 +41,62 @@ Notes for the article. Write in it **right after** each work session, while you 
 
 ## P0 — Planning & sourcing
 
-**Dates:** 2026-10-22 → &nbsp;&nbsp; **Time spent:** &nbsp;&nbsp; **Cost this phase:**
+**Dates:** 2026-10-22 → &nbsp;&nbsp; **Time spent:** &nbsp;&nbsp; **Cost this phase: US$ 6.05**
 
-**Goal:**
+**Goal:** Decide what will be done, what design will be chosen, where to find the parts, what macthes with P1 phase and writing the BOM.
 
 **What I did:**
 - 2026-10-22: Wrote the plan. Looked at three options: rebuilding the Kobra as a flatbed plotter, the LY Drawbot (CoreXY with rods), and the Writing Machine V2.0 (V-slot). Chose V2.0 because it plots A4 and reuses the Kobra's extrusions, wheels, belts and motors, and because I couldn't remember how to put the printer back together.
--
+- 2026-10-23: I bought the files and documents from the source: https://cults3d.com/en/3d-model/gadget/writing-machine-v2-0-2d-pen-plotter. It cost me US$ 6.05. Since it has a non-distribution license, I can't share it here. Finished the BOM.
 
 **Problems & fixes:**
 | Problem | Cause | Fix |
 |---|---|---|
-| | | |
+| Lost 3D printer spring | I was dumb enough to throw away before starting the project | Luckily I had a spring kit wiht one of compatible size |
 
 **Decisions & why:**
--
+- I bought it because it would be way easier and faster (due to the December deadline)
 
 **Numbers / settings:**
--
+- In the source came:
+  - a Fusion and a STEP file showing where everything goes.
+  - a grbl library for the arduino and motors.
+  - 11 stl files to be printed.
 
 **Photos / videos:**
-- [ ]
+- Part 1 teaching how to assemble: https://www.youtube.com/watch?v=WgsTyhX311E
+- Part 2 teaching how to set the software: https://www.youtube.com/watch?v=bhzCfIEzs0w&t=168s
+- Parts BOM: https://docs.google.com/spreadsheets/d/1K6GGZx7ZxFlsE_SG4vm4hw3O7Y4HbJr1x2MOWS65IPo/edit?gid=0#gid=0
 
 **What I learned:**
--
-
-**Quote for the article:** (one sentence about how this phase felt)
->
+- I had springs from the 3D printer, but when I disassembled, I throwed some parts away, losing the springs. Never throw away thing before the end of the project.
 
 ---
 
 ## P1 — Teardown inventory & salvage
 
-**Dates:** &nbsp;&nbsp; **Time spent:** &nbsp;&nbsp; **Cost this phase:**
+**Dates:** 10/23/2026 → 10/23/2026 **Time spent:** 1 day **Cost this phase:** US$ 0
 
-**Goal:**
+**Goal:** Disassemble the old Anycubic Kobra Go and check what I have and what is still working. Label and identify each part.
 
 **What I did:**
--
+- 10/23/2026: Every item in the to-do list.
 
 **Inventory result:**
-| Part | Count | Condition | Used in plotter? |
-|---|---|---|---|
-| | | | |
-
-**Problems & fixes:**
-| Problem | Cause | Fix |
+| Part | Count | Condition |
 |---|---|---|
-| | | |
-
-**Decisions & why:**
--
+| V-slot extrusions | 2 | Good |
+| Rubber feet set | 4 | Probably will need to be cut |
+| Delrin V-wheel kit | 7 | Good |
+| Spacer, washer, nut and bolts for the v-wheel | 7 | Good, maybe will need only 1 M5x45 |
+| GT2 Belt and pulley kits | 2 | Good |
+| Idler pulley | 2 | Good, but they are dented, not  smooth as in the original BOM |
+| Stepper motor + jumper wires | 2 | Good |
+| Power supply + switch + cable | 1 | Good |
 
 **Photos / videos:**
-- [ ] All parts laid out
 
-**What I learned:**
--
-
-**Quote for the article:**
->
+<img width = "500px" src="../images/printer_teardown.jpg">
 
 ---
 

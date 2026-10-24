@@ -1,4 +1,13 @@
+<div align="center">
+
 # Pen Plotter Project — Docs
+
+</div>
+
+---
+
+
+---
 
 Building the **Writing Machine V2.0 (2D Pen Plotter)** from the parts of a disassembled Anycubic Kobra Go, plus a single-stroke font from my own handwriting.
 
