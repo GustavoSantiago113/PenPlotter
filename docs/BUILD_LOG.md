@@ -41,13 +41,14 @@ Notes for the article. Write in it **right after** each work session, while you 
 
 ## P0 — Planning & sourcing
 
-**Dates:** 2026-10-22 → &nbsp;&nbsp; **Time spent:** &nbsp;&nbsp; **Cost this phase: US$ 6.05**
+**Dates:** 2026-10-22 → 2026-10-24  **Time spent:** 3 days **Cost this phase: US$ 6.05 + US$ 18.43**
 
 **Goal:** Decide what will be done, what design will be chosen, where to find the parts, what macthes with P1 phase and writing the BOM.
 
 **What I did:**
 - 2026-10-22: Wrote the plan. Looked at three options: rebuilding the Kobra as a flatbed plotter, the LY Drawbot (CoreXY with rods), and the Writing Machine V2.0 (V-slot). Chose V2.0 because it plots A4 and reuses the Kobra's extrusions, wheels, belts and motors, and because I couldn't remember how to put the printer back together.
 - 2026-10-23: I bought the files and documents from the source: https://cults3d.com/en/3d-model/gadget/writing-machine-v2-0-2d-pen-plotter. It cost me US$ 6.05. Since it has a non-distribution license, I can't share it here. Finished the BOM.
+- 2026-10-24: Parts bought, total: US$ 18.43. Expected delivery date is 10-29-2026.
 
 **Problems & fixes:**
 | Problem | Cause | Fix |
@@ -102,34 +103,43 @@ Notes for the article. Write in it **right after** each work session, while you 
 
 ## P2 — 3D printing
 
-**Dates:** &nbsp;&nbsp; **Time spent:** &nbsp;&nbsp; **Cost this phase:**
+**Dates:** 10/24/2026 →  **Time spent:** &nbsp;&nbsp; **Cost this phase:**
 
-**Goal:**
+**Goal:** List the parts to be printed, how long they will take, the settings, how much they will consume of plastic, and print them.
 
 **What I did:**
--
+- 10/24/2026: Listed every STL file, with the following configurations: 20% Infill - Gyroid, 3 walls, 0.2mm height, 250mms/ wall speed. Printed in PLA.
+- 10/25/2026: Printed the Base Plates and checked if the profiles would go through. After checking, printed all the structural parts; it is still missing to print the pen-related parts and the T-nuts.
 
 **Print log:**
-| Part | Qty | Material | Settings | Print time | Result / reprint? |
-|---|---|---|---|---|---|
-| | | | | | |
+| Part | Qty | Amount of Plastic | Print time | Result / reprint? |
+|---|---|---|---|---|
+| Arduino Plate | 1 | 16g | 24 minutes |  |
+| Base Plate Bottom | 1 | 37g | 1h 16 minutes |  |
+| Base Plate Top | 1 | 41g | 1h 25 minutes |  |
+| Clip 1 | 1 | 8g | 20 minutes |  |
+| Clip 2 | 1 | 7g | 17 minutes |  |
+| Intersection top | 1 | 21g | 44 minutes |  |
+| Intersection Bottom | 1 | 20g | 40 minutes |  |
+| Pen holder base plate | 1 | 14g | 34 minutes |  |
+| Pen holder Z plate | 1 | 10g | 23 minutes |  |
+| X motor plate | 1 | 11g | 25 minutes |  |
+| X pulley plate | 1 | 6g | 14 minutes |  |
 
 **Problems & fixes:**
 | Problem | Cause | Fix |
 |---|---|---|
-| | | |
+| The profiles did not go through the Base plates | They were too tight | Sand the inner walls of th base plate |
+| The motor axis was not long enough to make the bet run through the profile when installed in the plate | The plate motor support was too long | Re-modeled to reduce the motor support lenght |
 
 **Decisions & why:**
--
+- 
 
 **Photos / videos:**
 - [ ] All printed parts together
 
 **What I learned:**
 -
-
-**Quote for the article:**
->
 
 ---
 

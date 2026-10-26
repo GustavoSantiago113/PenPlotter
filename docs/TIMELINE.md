@@ -65,8 +65,8 @@ gantt
 
 | Part | Ordered | Expected | Arrived |
 |---|---|---|---|
-| Arduino Uno | | | |
-| CNC Shield | | | |
-| DRV8825 ×3 | | | |
-| Servo MG90 | | | |
-| Other | | | |
+| Arduino Uno | 10/24/2026 | 10/29/2026 | |
+| CNC Shield | 10/24/2026 | 10/29/2026 | |
+| DRV8825 ×3 | 10/24/2026 | 10/29/2026 | |
+| Servo MG90 | 10/24/2026 | 10/29/2026 | |
+| Steel shaft | 10/24/2026 | 10/29/2026 | |

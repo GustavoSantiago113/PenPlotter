@@ -12,8 +12,8 @@ The phases match [TIMELINE.md](TIMELINE.md). After each phase, write it up in [B
 - [x] Buy and download the model files (STL, STEP, F3D, GRBL firmware)
 - [X] Read all the documentation in the files: BOM, assembly instructions, wiring diagram
 - [X] Fill in [BOM.md](BOM.md): mark each part as have or buy, and check every link
-- [ ] **Order all the 🛒 parts** (by Oct 26)
-- [ ] Write down the expected delivery dates in TIMELINE.md
+- [X] **Order all the 🛒 parts** (by Oct 26)
+- [X] Write down the expected delivery dates in TIMELINE.md
 
 ## P1 — Teardown inventory & salvage
 - [X] Lay out all the Kobra parts and photograph them (for the article)
@@ -24,10 +24,10 @@ The phases match [TIMELINE.md](TIMELINE.md). After each phase, write it up in [B
 - [X] Update the BOM status column
 
 ## P2 — 3D printing
-- [ ] List every STL with its quantity and estimated print time
+- [X] List every STL with its quantity and estimated print time
 - [X] Choose a material (PETG for stiffness, or PLA) and settings (walls, infill)
-- [ ] Print a test part and check that it fits the extrusions and wheels
-- [ ] Print all the structural parts
+- [X] Print a test part and check that it fits the extrusions and wheels
+- [X] Print all the structural parts
 - [ ] Print the pen holder and pen lifter (the V2 lifter is said to be fiddly, so be ready to change it)
 - [ ] Clean up the parts: remove supports, clear the holes, check the inserts and nuts
 
