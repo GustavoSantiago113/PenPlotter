@@ -80,8 +80,7 @@ The phases match [TIMELINE.md](TIMELINE.md). After each phase, write it up in [B
 - [ ] Print it
 
 ## F2 — Font: handwriting & scan
-- [ ] Fill in the template with the plotter pen (or a similar one), writing **2–3 versions of each letter**
-- [ ] Write a few sample words too, to see how letters join and how they're spaced
+- [ ] Fill in the template
 - [ ] Scan at 600 dpi
 
 ## F3 — Font: vectorizing (single-stroke)
