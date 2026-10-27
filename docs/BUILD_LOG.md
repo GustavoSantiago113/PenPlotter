@@ -41,7 +41,7 @@ Notes for the article. Write in it **right after** each work session, while you 
 
 ## P0 — Planning & sourcing
 
-**Dates:** 2026-10-22 → 2026-10-24  **Time spent:** 3 days **Cost this phase: US$ 6.05 + US$ 18.43**
+**Dates:** 2026-10-22 → 2026-10-24 &nbsp;&nbsp; **Time spent:** 3 days &nbsp;&nbsp; **Cost this phase: US$ 6.05 + US$ 18.43**
 
 **Goal:** Decide what will be done, what design will be chosen, where to find the parts, what macthes with P1 phase and writing the BOM.
 
@@ -79,7 +79,7 @@ Notes for the article. Write in it **right after** each work session, while you 
 
 ## P1 — Teardown inventory & salvage
 
-**Dates:** 10/23/2026 → 10/23/2026 **Time spent:** 1 day **Cost this phase:** US$ 0
+**Dates:** 10/23/2026 → 10/23/2026 &nbsp;&nbsp; **Time spent:** 1 day &nbsp;&nbsp; **Cost this phase:** US$ 0
 
 **Goal:** Disassemble the old Anycubic Kobra Go and check what I have and what is still working. Label and identify each part.
 
@@ -106,7 +106,7 @@ Notes for the article. Write in it **right after** each work session, while you 
 
 ## P2 — 3D printing
 
-**Dates:** 10/24/2026 →  **Time spent:** &nbsp;&nbsp; **Cost this phase:**
+**Dates:** 10/24/2026 → 10/25/2026 &nbsp;&nbsp; **Time spent:** 2 days &nbsp;&nbsp; **Cost this phase:** US$ 3.00 with filament
 
 **Goal:** List the parts to be printed, how long they will take, the settings, how much they will consume of plastic, and print them.
 
@@ -319,12 +319,12 @@ Notes for the article. Write in it **right after** each work session, while you 
 
 ## F1–F5 — Handwriting font
 
-**Dates:** &nbsp;&nbsp; **Time spent:**
+**Dates:** 10/27/2026  **Time spent:**
 
 **Goal:** A single-stroke font from my own handwriting that the plotter can write with.
 
 **What I did (per sub-phase):**
-- F1 Template:
+- F1 Template: Took a template from yourfonts.com, with all the possible letters and accents. Printed it in paper letter sizer. It does not have the baseline, x-height and cap height on it, but it comes with instructions to fill it separately.
 - F2 Handwriting & scan:
 - F3 Vectorizing:
 - F4 Building the font:
@@ -341,15 +341,14 @@ Notes for the article. Write in it **right after** each work session, while you 
 | | | |
 
 **Photos / videos:**
+
+- Instruction to fill the template:
+
+<img width = "500px" src="../images/template_instructions.png">
+
 - [ ] Filled template
 - [ ] Side by side: my handwriting vs. the plotter's
 - [ ] Plotter writing in my font (video!)
-
-**What I learned:**
--
-
-**Quote for the article:**
->
 
 ---
 

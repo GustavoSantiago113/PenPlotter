@@ -75,9 +75,9 @@ The phases match [TIMELINE.md](TIMELINE.md). After each phase, write it up in [B
 - [ ] Test different pens and speeds, and write down the best combinations
 
 ## F1 — Font: template
-- [ ] Decide on the characters: A–Z, a–z, 0–9, accents (á à â ã é ê í ó ô õ ú ç), punctuation
-- [ ] Make a grid template with a baseline, x-height and cap height
-- [ ] Print it
+- [X] Decide on the characters: A–Z, a–z, 0–9, accents (á à â ã é ê í ó ô õ ú ç), punctuation
+- [X] Make a grid template with a baseline, x-height and cap height
+- [X] Print it
 
 ## F2 — Font: handwriting & scan
 - [ ] Fill in the template
