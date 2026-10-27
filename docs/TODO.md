@@ -28,8 +28,8 @@ The phases match [TIMELINE.md](TIMELINE.md). After each phase, write it up in [B
 - [X] Choose a material (PETG for stiffness, or PLA) and settings (walls, infill)
 - [X] Print a test part and check that it fits the extrusions and wheels
 - [X] Print all the structural parts
-- [ ] Print the pen holder and pen lifter (the V2 lifter is said to be fiddly, so be ready to change it)
-- [ ] Clean up the parts: remove supports, clear the holes, check the inserts and nuts
+- [X] Print the pen holder and pen lifter (the V2 lifter is said to be fiddly, so be ready to change it)
+- [X] Clean up the parts: remove supports, clear the holes, check the inserts and nuts
 
 ## P3 — Electronics bench test & firmware
 - [ ] Install the Arduino IDE
