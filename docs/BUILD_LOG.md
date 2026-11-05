@@ -140,17 +140,16 @@ Notes for the article. Write in it **right after** each work session, while you 
 
 <img width = "500px" src="../images/printed_parts.jpg">
 
-
 ---
 
 ## P3 — Electronics bench test & firmware
 
-**Dates:** &nbsp;&nbsp; **Time spent:** &nbsp;&nbsp; **Cost this phase:**
+**Dates:** 10/29/2026 &nbsp;&nbsp; **Time spent:** &nbsp;&nbsp; **Cost this phase:**
 
-**Goal:**
+**Goal:** Test the movement of the motors in a bench 
 
 **What I did:**
--
+- 10/29/2026: Downloaded Arduino Uno, flashed the gbrl firmware on the Arduino and downloaded UGS.
 
 **Settings:**
 | Item | Value |
@@ -176,12 +175,6 @@ Notes for the article. Write in it **right after** each work session, while you 
 
 **Photos / videos:**
 - [ ] Bench setup
-
-**What I learned:**
--
-
-**Quote for the article:**
->
 
 ---
 
@@ -325,15 +318,13 @@ Notes for the article. Write in it **right after** each work session, while you 
 
 **What I did (per sub-phase):**
 - F1 Template: Took a template from yourfonts.com, with all the possible letters and accents. Printed it in paper letter sizer. It does not have the baseline, x-height and cap height on it, but it comes with instructions to fill it separately.
-- F2 Handwriting & scan:
+- F2 Handwriting & scan: Wrote first on pencil and after used a pen to write over it. Scanned using the smartphone camera.
 - F3 Vectorizing:
 - F4 Building the font:
 - F5 Plotter integration:
 
 **Tools used:**
--
-
-**Characters done:** ___ / ___ &nbsp;&nbsp; **Alternates per letter:**
+- A smartphone camera to scan.
 
 **Problems & fixes:**
 | Problem | Cause | Fix |
@@ -346,7 +337,12 @@ Notes for the article. Write in it **right after** each work session, while you 
 
 <img width = "500px" src="../images/template_instructions.png">
 
-- [ ] Filled template
+- Filled template
+
+<img width = "500px" src="../images/template_1.jpg">
+
+<img width = "500px" src="../images/template_2.jpg">
+
 - [ ] Side by side: my handwriting vs. the plotter's
 - [ ] Plotter writing in my font (video!)
 

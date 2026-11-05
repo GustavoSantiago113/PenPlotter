@@ -32,9 +32,9 @@ The phases match [TIMELINE.md](TIMELINE.md). After each phase, write it up in [B
 - [X] Clean up the parts: remove supports, clear the holes, check the inserts and nuts
 
 ## P3 — Electronics bench test & firmware
-- [ ] Install the Arduino IDE
-- [ ] Flash the GRBL firmware included with the model files
-- [ ] Mount the DRV8825s on the CNC shield **in the correct direction**, with heatsinks
+- [X] Install the Arduino IDE
+- [X] Flash the GRBL firmware included with the model files
+- [X] Mount the DRV8825s on the CNC shield **in the correct direction**, with heatsinks
 - [ ] Set the microstepping jumpers (follow the model's instructions; 1/16 or 1/32 is typical)
 - [ ] Set the DRV8825 current limit (Vref = current ÷ 2). Start low and raise it if the motors skip steps
 - [ ] Bench test: power + Uno + shield + 2 motors + servo, jogging from Universal Gcode Sender (UGS)
@@ -53,7 +53,6 @@ The phases match [TIMELINE.md](TIMELINE.md). After each phase, write it up in [B
 ## P5 — Wiring & integration
 - [ ] Mount the Arduino and shield (with a printed case if there is one)
 - [ ] Route the motor and servo cables with no snag points
-- [ ] Optional: wire the endstops, keeping them **away from the motor wires** to avoid false triggers
 - [ ] Power safety: covered terminals and secured cables
 - [ ] Power on and jog: check the direction of each axis (`$3` setting)
 
@@ -80,11 +79,11 @@ The phases match [TIMELINE.md](TIMELINE.md). After each phase, write it up in [B
 - [X] Print it
 
 ## F2 — Font: handwriting & scan
-- [ ] Fill in the template
-- [ ] Scan at 600 dpi
+- [X] Fill in the template
+- [X] Scan at 600 dpi
 
 ## F3 — Font: vectorizing (single-stroke)
-- [ ] Import the scans into Inkscape
+- [X] Import the scans into Inkscape
 - [ ] Trace the **centerline** of each letter as an open path (no outlines)
 - [ ] Lowercase
 - [ ] Uppercase
@@ -94,7 +93,6 @@ The phases match [TIMELINE.md](TIMELINE.md). After each phase, write it up in [B
 ## F4 — Font: build the stroke font
 - [ ] Build the SVG font (Inkscape Hershey Text with a custom font, or the Stroke Font Creator extension)
 - [ ] Set the width and spacing of each letter
-- [ ] Optional: a script that chooses a random version of each letter so text looks more natural
 
 ## F5 — Font: plotter integration
 - [ ] Plot a test paragraph in my font
