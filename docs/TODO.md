@@ -34,12 +34,12 @@ The phases match [TIMELINE.md](TIMELINE.md). After each phase, write it up in [B
 ## P3 — Electronics bench test & firmware
 - [X] Install the Arduino IDE
 - [X] Flash the GRBL firmware included with the model files
+- [X] Mount the Arduino and shield (with a printed case if there is one)
 - [X] Mount the DRV8825s on the CNC shield **in the correct direction**, with heatsinks
-- [ ] Set the microstepping jumpers (follow the model's instructions; 1/16 or 1/32 is typical)
-- [ ] Set the DRV8825 current limit (Vref = current ÷ 2). Start low and raise it if the motors skip steps
-- [ ] Bench test: power + Uno + shield + 2 motors + servo, jogging from Universal Gcode Sender (UGS)
-- [ ] Check the servo moves for pen up and pen down
-- [ ] Write down all the GRBL settings (`$$`) in BUILD_LOG.md
+- [X] Set the DRV8825 current limit (Vref = current ÷ 2). Start low and raise it if the motors skip steps
+- [X] Bench test: power + Uno + shield + 2 motors + servo, jogging from Universal Gcode Sender (UGS)
+- [X] Check the servo moves for pen up and pen down
+- [X] Write down all the GRBL settings (`$$`) in BUILD_LOG.md
 
 ## P4 — Mechanical assembly
 - [ ] Build the frame from the 2040 and 2020 profiles and check it's square
@@ -51,7 +51,6 @@ The phases match [TIMELINE.md](TIMELINE.md). After each phase, write it up in [B
 - [ ] Fit the rubber feet
 
 ## P5 — Wiring & integration
-- [ ] Mount the Arduino and shield (with a printed case if there is one)
 - [ ] Route the motor and servo cables with no snag points
 - [ ] Power safety: covered terminals and secured cables
 - [ ] Power on and jog: check the direction of each axis (`$3` setting)

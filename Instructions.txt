@@ -1,0 +1,26 @@
+To make a font from your handwriting in Inkscape, scan or photograph your written characters, vectorize them, map each letter to a glyph, and export the file using a font editor like FontForge or IcoMoon. [1] (https://www.youtube.com/watch?v=9rNex959Zbs&t=4), [2] (https://www.thoughtco.com/create-your-own-fonts-using-inkscape-1701895), [3] (https://www.facebook.com/groups/InkscapeGroup/posts/6535048119874283/)
+
+Step 1: Scan and Vectorize Your Handwriting
+
+1. Write your characters: Write out your alphabet (uppercase, lowercase, numbers, and symbols) on a clean piece of paper using a dark pen.
+2. Scan or take a photo: Import the image file into Inkscape (File > Import) and make sure to tick Embed.
+3. Trace the bitmap: Select your image, go to Path > Trace Bitmap, and apply the trace to turn your handwriting into vector shapes.
+4. Separate the letters: Delete the original image, then go to Path > Break Apart to split individual letters into separate objects.
+5. Clean up and union: Use the node tool to clean up rough edges. If a letter has multiple parts (like an "i" or an "exclamation mark"), select all its pieces and go to Path > Union to make it a single path. [1] (https://www.youtube.com/watch?v=MHwLLJC9wUw&t=108), [2] (https://www.thoughtco.com/create-your-own-fonts-using-inkscape-1701895), [3] (https://www.facebook.com/groups/InkscapeGroup/posts/6535048119874283/), [4] (https://www.youtube.com/watch?v=9rNex959Zbs&t=4)
+
+Step 2: Set Up the SVG Font in Inkscape
+
+1. Open the SVG Font Editor by navigating to Text > SVG Font Editor (or use the built-in typography template under File > New from Template > Typography Canvas).
+2. Click New in the SVG Font Editor to create a new font and give it a custom family name.
+3. Go to the Glyphs tab and click Add Glyph for each letter.
+4. Name the glyph and enter the matching character (e.g., type A in the Matching String field).
+5. Select your vector letter on the canvas, select the matching row in the Glyph editor, and click Get curves from selection. [1] (https://inkscape-manuals.readthedocs.io/en/latest/creating-custom-fonts.html), [2] (https://www.youtube.com/watch?v=9rNex959Zbs&t=4), [3] (https://www.youtube.com/watch?v=fTTq6of99tM), [4] (https://www.youtube.com/watch?v=skv1Dj7232w)
+
+Step 3: Export to an Installable Format (.ttf)
+
+Because Inkscape's native SVG font output can be limited or trigger generation errors, export your paths or SVG file into a dedicated font tool: [1] (https://www.youtube.com/watch?v=kfEEBEGJ5kk&t=257), [2] (https://www.youtube.com/watch?v=9rNex959Zbs&t=4)
+• Using FontForge: Save your Inkscape project as an Inkscape SVG, then import it into FontForge to configure your metrics, kerning, and generate a TrueType (.ttf) or OpenType (.otf) font file. [1] (https://www.youtube.com/watch?v=skv1Dj7232w), [2] (https://www.youtube.com/watch?v=9rNex959Zbs&t=4), [3] (https://www.youtube.com/watch?v=kfEEBEGJ5kk&t=257)
+• Using IcoMoon: Export each cleaned letter as a plain individual .svg file, import them into the IcoMoon App, assign Unicode values, and build your font set directly. [1] (https://www.thoughtco.com/create-your-own-fonts-using-inkscape-1701895)
+• Double-click the generated .ttf file on your computer to install it system-wide so you can use it in word processors and design software. [1] (https://www.youtube.com/watch?v=MV0V26uaZyU)
+Watch this video tutorial to see how to draw glyphs and convert your Inkscape project into a working font:
+Would you like help with setting up proper baseline and x-height guidelines in Inkscape, or steps for importing your SVG paths into FontForge?

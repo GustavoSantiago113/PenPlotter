@@ -66,7 +66,7 @@ Notes for the article. Write in it **right after** each work session, while you 
   - 11 stl files to be printed.
 
 **Photos / videos:**
-- Part 1 teaching how to assemble: https://www.youtube.com/watch?v=WgsTyhX311E
+- Part 1 teaching how to assemble: https://www.youtube.com/watch?v=CW3tCkms7oM
 - Part 2 teaching how to set the software: https://www.youtube.com/watch?v=bhzCfIEzs0w&t=168s
 - Parts BOM: https://docs.google.com/spreadsheets/d/1K6GGZx7ZxFlsE_SG4vm4hw3O7Y4HbJr1x2MOWS65IPo/edit?gid=0#gid=0
 
@@ -144,37 +144,61 @@ Notes for the article. Write in it **right after** each work session, while you 
 
 ## P3 — Electronics bench test & firmware
 
-**Dates:** 10/29/2026 &nbsp;&nbsp; **Time spent:** &nbsp;&nbsp; **Cost this phase:**
+**Dates:** 10/29/2026 → 11/06/2026 &nbsp;&nbsp; **Time spent:** 2 days (I was absent of town on the other days) &nbsp;&nbsp; **Cost this phase:** US$ 0
 
 **Goal:** Test the movement of the motors in a bench 
 
 **What I did:**
 - 10/29/2026: Downloaded Arduino Uno, flashed the gbrl firmware on the Arduino and downloaded UGS.
+- 11/06/2026: Wired all the Arduino Uno shield, power supply and shield to motor wires. I setup the GBRL and tested all the motors on the bench, without assembing the structure. The servo is moving up and down but still doing it randomly, this will be solved during the calibration step.
 
 **Settings:**
 | Item | Value |
 |---|---|
-| Firmware / version | |
-| Microstepping | |
-| Vref X / Y | |
-| Supply voltage | |
-| Servo pen-up / pen-down command | |
+| Firmware / version | GBRL from 2015 and USG version 2.1.19 |
+| Vref X / Y | 0.8A |
+| Supply voltage | 24V |
+| Servo pen-up / pen-down command | Macros below |
 
 **GRBL `$$` dump:**
 ```
-(paste here)
+$100	160.000	X-axis travel resolution
+$101	160.000	Y-axis travel resolution
+$102	250.000	Z-axis travel resolution
+$110	5000.000	X-axis maximum rate
+$111	5000.000	Y-axis maximum rate
+$112	5000.000	Z-axis maximum rate
+$120	700.000	X-axis acceleration
+$121	700.000	Y-axis acceleration
+$122	100.000	Z-axis acceleration
+
 ```
 
 **Problems & fixes:**
 | Problem | Cause | Fix |
 |---|---|---|
-| | | |
+| UGS not connecting to the port | The most recent version (2.1.27) was not detecting the ports | Downloaded an old one (2.1.19) |
+| Motor from the X axis was not working | Driver was not sending signal | Changed the driver |
+| Servo motor not running up and down through commands as it should | I bought the wrong servo motor (360 instead of 180) | Modify the GBRL library and added macros to UGS to move pen up and down |
 
 **Decisions & why:**
--
+- The step size XY is 10 and the feed rate is 300 and the step size Z is 1. Initially was set to 5000, but the motors were not rotating smoothly.
+- The GBRL firmware was update to read the M5 command as to stop.
+- Macros:
 
+```
+Pen Up: M3 S0; G4 P0.3; M5
+Pen Down: M3 S150; G4 P0.25; M5
+```
 **Photos / videos:**
-- [ ] Bench setup
+
+- Circuit on the PCB shield:
+
+<img width = "500px" src="../images/schematic.png">
+
+- Bench testing:
+
+<img width = "500px" src="../images/bench.jpg">
 
 ---
 
