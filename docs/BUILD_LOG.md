@@ -204,30 +204,26 @@ Pen Down: M3 S150; G4 P0.25; M5
 
 ## P4 — Mechanical assembly
 
-**Dates:** &nbsp;&nbsp; **Time spent:** &nbsp;&nbsp; **Cost this phase:**
+**Dates:** 11/07/2026 →  &nbsp;&nbsp; **Time spent:** &nbsp;&nbsp; **Cost this phase:**
 
-**Goal:**
+**Goal:** Assemble the structure of the pen plotter
 
 **What I did:**
--
+- 11/07/2026: Assembled the Y-Axis. The extrusion already had holes for fixation, so the T-nuts were not necessary.
 
 **Problems & fixes:**
 | Problem | Cause | Fix |
 |---|---|---|
-| | | |
+| The iddler pulleys from Y axis did not fit properly in the place | The Kobra iddler pulley was not made for that | Heat-interted a M3 nut in the structure and used a M3x20 bolt to secure it in place. |
 
 **Decisions & why:**
--
+- Heat-inserted a M3 nut in the plastic so I could fix the idler pulley correctly.
 
 **Photos / videos:**
-- [ ] Assembly in progress
-- [ ] Frame complete
 
-**What I learned:**
--
+- Y-Axis:
 
-**Quote for the article:**
->
+<img width = "500px" src="../images/Y-axis.jpg">
 
 ---
 

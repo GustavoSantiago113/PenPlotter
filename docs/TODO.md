@@ -42,13 +42,10 @@ The phases match [TIMELINE.md](TIMELINE.md). After each phase, write it up in [B
 - [X] Write down all the GRBL settings (`$$`) in BUILD_LOG.md
 
 ## P4 — Mechanical assembly
-- [ ] Build the frame from the 2040 and 2020 profiles and check it's square
-- [ ] Mount the V-wheels and adjust the eccentric spacers (no wobble, no binding)
-- [ ] Mount the motors, pulleys and idlers
-- [ ] Fit and tension the belts
+- [ ] Y-Axis
+- [ ] X-Axis
 - [ ] Mount the pen holder and lifter on the carriage
-- [ ] Move each axis by hand. It should be smooth across the whole travel
-- [ ] Fit the rubber feet
+- [ ] Arduino and powering housing
 
 ## P5 — Wiring & integration
 - [ ] Route the motor and servo cables with no snag points
