@@ -26,8 +26,8 @@ gantt
     section Font
     F1 Template                   :f1, 2026-10-27, 2026-11-01
     F2 Handwriting & scan         :f2, 2026-11-02, 2026-11-08
-    F3 Vectorizing                :f3, 2026-11-09, 2026-11-22
-    F4 Build stroke font          :f4, 2026-11-23, 2026-11-29
+    F3 SVG font in Inkscape       :f3, 2026-11-09, 2026-11-22
+    F4 Export .ttf (FontForge)    :f4, 2026-11-23, 2026-11-29
     F5 Plotter integration        :f5, 2026-11-30, 2026-12-06
 
     section Article
@@ -48,7 +48,7 @@ gantt
 | 2 | Nov 2 – 8 | **P2** Finish printing · **P3** Bench test (when the parts arrive) | **F2** Write and scan | All parts printed |
 | 3 | Nov 9 – 15 | **P3** Firmware · **P4** Assembly | **F3** Lowercase | Frame assembled |
 | 4 | Nov 16 – 22 | **P5** Wiring · **P6** Calibration | **F3** Uppercase, numbers, accents | 🎯 **First plot (Nov 22)** |
-| 5 | Nov 23 – 29 | **P7** Software pipeline | **F4** Build the font | Full SVG → plot workflow working |
+| 5 | Nov 23 – 29 | **P7** Software pipeline | **F4** Export to .ttf (FontForge) | Full SVG → plot workflow working |
 | 6 | Nov 30 – Dec 6 | **P8** Fixes and reliability | **F5** Plot and fix letters | 🎯 **Text plotted in my font (Dec 6)** |
 | 7 | Dec 7 – 12 | **P8** Spare time, final piece, photos · **P9** Article outline | Final polish | ✅ **Done (Dec 12)** |
 

@@ -210,20 +210,31 @@ Pen Down: M3 S150; G4 P0.25; M5
 
 **What I did:**
 - 11/07/2026: Assembled the Y-Axis. The extrusion already had holes for fixation, so the T-nuts were not necessary.
+- 11/11/2026 - 11/12/2026: Assembled the X-Axis. The X motor plate had to be reduced in 3mm to allow the belt to align with the extrusion. As the same case as the Y-Axis, the extrusion already had some holes for the pulley and motor plate fixation. However, the M4 bolts I had was too big to fit the fixation of the Y-Axis slider, so I printed M3 T-nuts. Since I had to reduce the motor plate, I also had to reduce the pulley plate by 2mm. Same problem and solution for the pulley
+- 11/13/2026: When assemblying the pen lifter, I noticed that the X-Axis extrusion was placed in the wrong side. Because of it, I had to go back, disassemble it and turn; doing that, I lost the holes and had to print more M3 T-nuts. The pen holder was also going through the holes, falling on the ground. 
 
 **Problems & fixes:**
 | Problem | Cause | Fix |
 |---|---|---|
-| The iddler pulleys from Y axis did not fit properly in the place | The Kobra iddler pulley was not made for that | Heat-interted a M3 nut in the structure and used a M3x20 bolt to secure it in place. |
+| The iddler pulleys from Y and X axis did not fit properly in the place | The Kobra iddler pulley was not made for that | Heat-interted a M3 nut in the structure and used a M3x20 bolt to secure it in place. |
+| The X axis belt was not aligned with the extrusion | The X motor plate was 3mm and the pulley plate was 2mm bigger than they should be | Reduced the pieces sizes on Fusion and re-printed |
+| Y-axis slider was not being fixed on the X-axis | The bolts I had were too big for that | Printed a M3 T-nut for that |
+| Pen holder steel shaft falling | The holes were too big for it | Melting PLA into the lower hole |
 
-**Decisions & why:**
-- Heat-inserted a M3 nut in the plastic so I could fix the idler pulley correctly.
 
 **Photos / videos:**
 
 - Y-Axis:
 
 <img width = "500px" src="../images/Y-axis.jpg">
+
+- X-Axis:
+
+<img width = "500px" src="../images/X-axis.jpg">
+
+- Assembled:
+
+<img width = "500px" src="../images/assembled.jpg">
 
 ---
 
@@ -339,12 +350,13 @@ Pen Down: M3 S150; G4 P0.25; M5
 **What I did (per sub-phase):**
 - F1 Template: Took a template from yourfonts.com, with all the possible letters and accents. Printed it in paper letter sizer. It does not have the baseline, x-height and cap height on it, but it comes with instructions to fill it separately.
 - F2 Handwriting & scan: Wrote first on pencil and after used a pen to write over it. Scanned using the smartphone camera.
-- F3 Vectorizing:
-- F4 Building the font:
+- F3 SVG font in Inkscape (trace, glyphs): Imported to Inkscape, outlined the letters and converted to SVG.
+- F4 Export to .ttf (FontForge / IcoMoon):
 - F5 Plotter integration:
 
 **Tools used:**
 - A smartphone camera to scan.
+- Inkscape to vectorize.
 
 **Problems & fixes:**
 | Problem | Cause | Fix |
@@ -360,8 +372,6 @@ Pen Down: M3 S150; G4 P0.25; M5
 - Filled template
 
 <img width = "500px" src="../images/template_1.jpg">
-
-<img width = "500px" src="../images/template_2.jpg">
 
 - [ ] Side by side: my handwriting vs. the plotter's
 - [ ] Plotter writing in my font (video!)

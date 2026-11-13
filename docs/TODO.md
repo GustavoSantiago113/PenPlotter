@@ -42,10 +42,10 @@ The phases match [TIMELINE.md](TIMELINE.md). After each phase, write it up in [B
 - [X] Write down all the GRBL settings (`$$`) in BUILD_LOG.md
 
 ## P4 — Mechanical assembly
-- [ ] Y-Axis
-- [ ] X-Axis
-- [ ] Mount the pen holder and lifter on the carriage
-- [ ] Arduino and powering housing
+- [X] Y-Axis
+- [X] X-Axis
+- [X] Mount the pen holder and lifter on the carriage
+- [X] Arduino and powering housing
 
 ## P5 — Wiring & integration
 - [ ] Route the motor and servo cables with no snag points
@@ -78,17 +78,25 @@ The phases match [TIMELINE.md](TIMELINE.md). After each phase, write it up in [B
 - [X] Fill in the template
 - [X] Scan at 600 dpi
 
-## F3 — Font: vectorizing (single-stroke)
-- [X] Import the scans into Inkscape
-- [ ] Trace the **centerline** of each letter as an open path (no outlines)
-- [ ] Lowercase
-- [ ] Uppercase
-- [ ] Numbers, accents, punctuation
-- [ ] Normalize the size and baseline across all letters
+## F3 — Font: set up the SVG font in Inkscape
+- [X] Import the scans into Inkscape (File > Import, tick **Embed**)
+- [X] Outline the letters and convert to SVG: Path > Trace Bitmap → delete the original image → Path > Break Apart → clean up with the node tool → join multi-part letters (i, j, !, ?, accents)
+- [X] Normalize the size and baseline across all letters (before getting curves)
+- [X] Open **Text > SVG Font Editor** (or File > New from Template > Typography Canvas)
+- [X] Click **New** to create the font and give it a family name
+- [ ] Glyphs tab: **Add Glyph** for each character, name it, and type the character in **Matching String** (e.g. `A`)
+  - [ ] Lowercase
+  - [ ] Uppercase
+  - [ ] Numbers, accents, punctuation
+- [ ] For each glyph: select the letter on the canvas, select its row in the glyph list, click **Get curves from selection**
 
-## F4 — Font: build the stroke font
-- [ ] Build the SVG font (Inkscape Hershey Text with a custom font, or the Stroke Font Creator extension)
-- [ ] Set the width and spacing of each letter
+## F4 — Font: export to an installable format (.ttf)
+- [ ] Save the project as **Inkscape SVG**
+- [ ] **FontForge:** import the SVG, set the metrics (letter widths, ascent/descent) and kerning
+- [ ] Generate a **.ttf** (or .otf) font file
+- [ ] *Alternative:* **IcoMoon**: export each letter as its own plain .svg, import them into the IcoMoon App, assign Unicode values, build the font
+- [ ] Double-click the .ttf to install it, then test it in a word processor
+- [ ] For the plotter (F5): write text with the SVG font from F3 through **Extensions > Text > Hershey Text**, because the .ttf can only hold closed outlines
 
 ## F5 — Font: plotter integration
 - [ ] Plot a test paragraph in my font
