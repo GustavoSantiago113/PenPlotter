@@ -84,11 +84,11 @@ The phases match [TIMELINE.md](TIMELINE.md). After each phase, write it up in [B
 - [X] Normalize the size and baseline across all letters (before getting curves)
 - [X] Open **Text > SVG Font Editor** (or File > New from Template > Typography Canvas)
 - [X] Click **New** to create the font and give it a family name
-- [ ] Glyphs tab: **Add Glyph** for each character, name it, and type the character in **Matching String** (e.g. `A`)
-  - [ ] Lowercase
-  - [ ] Uppercase
-  - [ ] Numbers, accents, punctuation
-- [ ] For each glyph: select the letter on the canvas, select its row in the glyph list, click **Get curves from selection**
+- [X] Glyphs tab: **Add Glyph** for each character, name it, and type the character in **Matching String** (e.g. `A`)
+  - [X] Uppercase
+  - [X] Lowercase
+  - [X] Numbers, accents, punctuation
+- [X] For each glyph: select the letter on the canvas, select its row in the glyph list, click **Get curves from selection**
 
 ## F4 — Font: export to an installable format (.ttf)
 - [ ] Save the project as **Inkscape SVG**
