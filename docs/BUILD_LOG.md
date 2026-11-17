@@ -240,35 +240,22 @@ Pen Down: M3 S150; G4 P0.25; M5
 
 ## P5 — Wiring & integration
 
-**Dates:** &nbsp;&nbsp; **Time spent:** &nbsp;&nbsp; **Cost this phase:**
+**Dates:** 11/16/2026 &nbsp;&nbsp; **Time spent:** 1 day &nbsp;&nbsp; **Cost this phase:** US$0
 
-**Goal:**
+**Goal:** Route the cables and power the PenPlotter
 
 **What I did:**
--
-
-**Wiring map:**
-| Component | Shield connector | Notes |
-|---|---|---|
-| X motor | | |
-| Y motor | | |
-| Servo | | |
-| Endstops | | |
-| Power | | |
+- 11/16/2026: routed the cables, used the 3D printer cable protector; powered using the 24V power source from the 3D printer; and connected the USB from the computer to the Arduino.
 
 **Problems & fixes:**
 | Problem | Cause | Fix |
 |---|---|---|
-| | | |
+| The axis movements are extreme, going further than the allowed suze| Unknown | A problem for the next step |
 
 **Photos / videos:**
-- [ ] Wiring close-up
+- Wiring close-up
 
-**What I learned:**
--
-
-**Quote for the article:**
->
+<img width = "500px" src="../images/wired.jpg">
 
 ---
 

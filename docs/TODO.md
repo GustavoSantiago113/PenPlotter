@@ -48,9 +48,9 @@ The phases match [TIMELINE.md](TIMELINE.md). After each phase, write it up in [B
 - [X] Arduino and powering housing
 
 ## P5 — Wiring & integration
-- [ ] Route the motor and servo cables with no snag points
-- [ ] Power safety: covered terminals and secured cables
-- [ ] Power on and jog: check the direction of each axis (`$3` setting)
+- [X] Route the motor and servo cables with no snag points
+- [X] Power safety: covered terminals and secured cables
+- [X] Power on and jog: check the direction of each axis (`$3` setting)
 
 ## P6 — Calibration & first plot 🎯
 - [ ] Calibrate steps/mm for X and Y (`$100`, `$101`). Command 100 mm, measure the result, correct the value
