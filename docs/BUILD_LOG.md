@@ -314,7 +314,7 @@ Pen Down: M3 S150; G4 P0.25; M5
 - F1 Template: Took a template from yourfonts.com, with all the possible letters and accents. Printed it in paper letter sizer. It does not have the baseline, x-height and cap height on it, but it comes with instructions to fill it separately.
 - F2 Handwriting & scan: Wrote first on pencil and after used a pen to write over it. Scanned using the smartphone camera.
 - F3 SVG font in Inkscape (trace, glyphs): Imported to Inkscape, outlined the letters and converted to SVG. Created the font name, and made the glyph for each character.
-- F4 Export to .ttf (FontForge / IcoMoon):
+- F4 Export to .ttf (FontForge / IcoMoon): File .ttf created. I struggled a little bit to increase the font size, regulate space between letters and space between words, but in the end, it work out.
 - F5 Plotter integration:
 
 **Tools used:**

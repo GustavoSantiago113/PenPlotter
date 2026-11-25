@@ -91,12 +91,10 @@ The phases match [TIMELINE.md](TIMELINE.md). After each phase, write it up in [B
 - [X] For each glyph: select the letter on the canvas, select its row in the glyph list, click **Get curves from selection**
 
 ## F4 — Font: export to an installable format (.ttf)
-- [ ] Save the project as **Inkscape SVG**
-- [ ] **FontForge:** import the SVG, set the metrics (letter widths, ascent/descent) and kerning
-- [ ] Generate a **.ttf** (or .otf) font file
-- [ ] *Alternative:* **IcoMoon**: export each letter as its own plain .svg, import them into the IcoMoon App, assign Unicode values, build the font
-- [ ] Double-click the .ttf to install it, then test it in a word processor
-- [ ] For the plotter (F5): write text with the SVG font from F3 through **Extensions > Text > Hershey Text**, because the .ttf can only hold closed outlines
+- [X] Save the project as **Inkscape SVG**
+- [X] **FontForge:** import the SVG, set the metrics (letter widths, ascent/descent) and kerning
+- [X] Generate a **.ttf** (or .otf) font file
+- [X] Double-click the .ttf to install it, then test it in a word processor
 
 ## F5 — Font: plotter integration
 - [ ] Plot a test paragraph in my font
