@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SVG to G-code</title>
+<style>
+  :root {
+    --bg: #f5f4f1; --panel: #ffffff; --text: #1d1d1f; --muted: #6b6b70; --line: #dcdad5;
+    --accent: #2f6fde; --accent-text: #ffffff; --ink: #1d1d1f; --travel: #e0603a;
+    --warn-bg: #fff4d6; --warn: #6e5000; --err-bg: #fde2e0; --err: #9b1c13; --drop: #eaf1fd;
+    --paper: #fbfbf9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17171a; --panel: #222226; --text: #ececef; --muted: #9a9aa2; --line: #3a3a40;
+      --accent: #5b8ff0; --accent-text: #ffffff; --ink: #ececef; --travel: #f08a63;
+      --warn-bg: #3a3110; --warn: #f2d17a; --err-bg: #3d1714; --err: #ff9d94; --drop: #1f2b40;
+      --paper: #2a2a2f;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { padding: 20px 24px 8px; }
+  header h1 { margin: 0; font-size: 22px; }
+  header p { margin: 4px 0 0; color: var(--muted); }
+  .layout { display: grid; grid-template-columns: 300px 1fr; gap: 20px; padding: 16px 24px 32px; align-items: start; }
+  @media (max-width: 820px) { .layout { grid-template-columns: 1fr; padding: 12px 16px 24px; } header { padding: 16px 16px 4px; } }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+  .panel h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 16px 0 8px; }
+  .panel h2:first-child { margin-top: 0; }
+  label { display: block; font-size: 13px; color: var(--muted); margin: 8px 0 3px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  input[type=number], select, textarea {
+    width: 100%; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px;
+    background: var(--bg); color: var(--text); font: inherit; font-size: 14px; }
+  textarea { font-family: ui-monospace, Consolas, monospace; font-size: 13px; resize: vertical; min-height: 64px; }
+  .check { display: flex; gap: 8px; align-items: center; margin-top: 10px; font-size: 14px; color: var(--text); }
+  .hint { font-size: 12px; color: var(--muted); margin: 4px 0 0; }
+  button { font: inherit; font-size: 14px; border-radius: 6px; padding: 7px 14px; cursor: pointer;
+           border: 1px solid var(--line); background: var(--panel); color: var(--text); }
+  button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  #drop { border: 2px dashed var(--line); border-radius: 12px; padding: 32px 16px; text-align: center;
+          background: var(--panel); transition: background .15s, border-color .15s; }
+  #drop.over { background: var(--drop); border-color: var(--accent); }
+  #drop strong { font-size: 17px; }
+  #drop p { margin: 6px 0 12px; color: var(--muted); }
+  .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .card h3 { margin: 0; font-size: 15px; overflow-wrap: anywhere; }
+  .stats { font-size: 13px; color: var(--muted); }
+  .msg { font-size: 13px; border-radius: 6px; padding: 6px 8px; }
+  .msg.warn { background: var(--warn-bg); color: var(--warn); }
+  .msg.err { background: var(--err-bg); color: var(--err); }
+  canvas { width: 100%; height: auto; display: block; border-radius: 6px; background: var(--bg); }
+  .legend { font-size: 12px; color: var(--muted); display: flex; gap: 14px; }
+  .legend span::before { content: ""; display: inline-block; width: 14px; height: 0; vertical-align: middle; margin-right: 5px; border-top: 2px solid var(--ink); }
+  .legend span.t::before { border-top: 1px dashed var(--travel); }
+  .card .actions { display: flex; gap: 8px; margin-top: auto; }
+  .steps { margin: 0; padding-left: 18px; font-size: 13px; color: var(--muted); }
+  #host { position: fixed; left: -100000px; top: 0; opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>SVG → G-code</h1>
+  <p>Drop SVG files to get G-code for the pen plotter, ready to open in UGS.</p>
+</header>
+
+<div class="layout">
+  <aside class="panel" id="settings">
+    <h2>Drawable area</h2>
+    <div class="row">
+      <div><label for="areaW">Width X (mm)</label><input type="number" id="areaW" step="1" min="1"></div>
+      <div><label for="areaH">Height Y (mm)</label><input type="number" id="areaH" step="1" min="1"></div>
+    </div>
+    <div class="row">
+      <div><label for="margin">Margin (mm)</label><input type="number" id="margin" step="0.5" min="0"></div>
+      <div><label for="rotate">Rotate</label>
+        <select id="rotate"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></div>
+    </div>
+    <label for="fit">Size</label>
+    <select id="fit">
+      <option value="fit">Fit to the area</option>
+      <option value="real">Real size from the SVG</option>
+    </select>
+    <label for="align">Position</label>
+    <select id="align">
+      <option value="center">Centred</option>
+      <option value="bottomleft">Bottom-left corner (at the margin)</option>
+    </select>
+
+    <h2>Motion</h2>
+    <div class="row">
+      <div><label for="feed">Drawing speed (mm/min)</label><input type="number" id="feed" step="100" min="1"></div>
+      <div><label for="rapid">Travel speed (mm/min)</label><input type="number" id="rapid" step="100" min="1"></div>
+    </div>
+    <p class="hint">Travel speed is only used for the time estimate; GRBL moves at <code>$110/$111</code>.</p>
+    <div class="row">
+      <div><label for="res">Curve detail (mm)</label><input type="number" id="res" step="0.05" min="0.05"></div>
+      <div><label for="join">Join gaps under (mm)</label><input type="number" id="join" step="0.05" min="0"></div>
+    </div>
+    <label class="check"><input type="checkbox" id="optimize"> Reorder lines to reduce travel</label>
+    <label class="check"><input type="checkbox" id="park"> Return to X0 Y0 at the end</label>
+
+    <h2>Pen commands</h2>
+    <label for="penUp">Pen up</label>
+    <textarea id="penUp" rows="3" spellcheck="false"></textarea>
+    <label for="penDown">Pen down</label>
+    <textarea id="penDown" rows="3" spellcheck="false"></textarea>
+    <p class="hint">One command per line. Settings are remembered in this browser.</p>
+    <div class="toolbar"><button id="reset">Reset to defaults</button></div>
+  </aside>
+
+  <main>
+    <div id="drop">
+      <strong>Drop SVG files here</strong>
+      <p>or</p>
+      <button class="primary" id="pick">Choose files…</button>
+      <input type="file" id="file" accept=".svg,image/svg+xml" multiple hidden>
+    </div>
+
+    <div class="toolbar">
+      <button class="primary" id="dlAll" disabled>Download all G-code</button>
+      <button id="clear" disabled>Clear</button>
+    </div>
+
+    <div class="cards" id="cards"></div>
+
+    <div class="panel" style="margin-top:20px">
+      <h2>How to plot</h2>
+      <ol class="steps">
+        <li>Drop your SVGs and check the preview: black is drawn, dashed orange is pen-up travel.</li>
+        <li>Download the <code>.nc</code> file.</li>
+        <li>In UGS: move the pen to the front-left corner of the drawable area and click <b>Reset Zero</b>.</li>
+        <li>Open the file and click <b>Send</b> once.</li>
+      </ol>
+      <h2>Tips</h2>
+      <ul class="steps">
+        <li>Only lines and outlines are drawn; fills are ignored.</li>
+        <li>Text must be converted first. In Inkscape: select it, then <b>Path → Object to Path</b>. For single-line handwriting, use <b>Extensions → Text → Hershey Text</b>.</li>
+        <li>Hidden layers are skipped.</li>
+      </ul>
+    </div>
+  </main>
+</div>
+<div id="host"></div>
+
+<script>
+"use strict";
+
+// ---------- settings ----------
+const DEFAULTS = {
+  areaW: 160, areaH: 180, margin: 5, rotate: "0", fit: "fit", align: "center",
+  feed: 1500, rapid: 5000, res: 0.1, join: 0.1, optimize: true, park: true,
+  penUp: "M3 S150\nG4 P0.25\nM5",
+  penDown: "M3 S60\nG4 P0.4\nM5",
+};
+const KEY = "penplotter-svg2gcode-settings";
+
+function loadSettings() {
+  try { return { ...DEFAULTS, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; }
+  catch { return { ...DEFAULTS }; }
+}
+function saveSettings(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {} }
+
+function readSettings() {
+  const s = {};
+  for (const k of Object.keys(DEFAULTS)) {
+    const el = document.getElementById(k);
+    if (el.type === "checkbox") s[k] = el.checked;
+    else if (el.type === "number") s[k] = parseFloat(el.value);
+    else s[k] = el.value;
+  }
+  return s;
+}
+function writeSettings(s) {
+  for (const k of Object.keys(DEFAULTS)) {
+    const el = document.getElementById(k);
+    if (el.type === "checkbox") el.checked = !!s[k]; else el.value = s[k];
+  }
+}
+
+// ---------- geometry helpers ----------
+const dist = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+
+function segDist(p, a, b) {
+  const dx = b[0] - a[0], dy = b[1] - a[1];
+  const len2 = dx * dx + dy * dy;
+  if (len2 === 0) return dist(p, a);
+  let t = ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / len2;
+  t = Math.max(0, Math.min(1, t));
+  return Math.hypot(p[0] - (a[0] + t * dx), p[1] - (a[1] + t * dy));
+}
+
+// Ramer–Douglas–Peucker: drop points that don't change the line by more than tol.
+function simplify(pts, tol) {
+  if (pts.length < 3) return pts;
+  const keep = new Uint8Array(pts.length);
+  keep[0] = keep[pts.length - 1] = 1;
+  const stack = [[0, pts.length - 1]];
+  while (stack.length) {
+    const [s, e] = stack.pop();
+    let md = -1, idx = -1;
+    for (let i = s + 1; i < e; i++) {
+      const d = segDist(pts[i], pts[s], pts[e]);
+      if (d > md) { md = d; idx = i; }
+    }
+    if (md > tol) { keep[idx] = 1; stack.push([s, idx], [idx, e]); }
+  }
+  return pts.filter((_, i) => keep[i]);
+}
+
+// Greedy nearest-neighbour ordering; open lines may be drawn in reverse.
+function orderStrokes(strokes) {
+  const n = strokes.length, used = new Uint8Array(n), out = [];
+  let px = 0, py = 0;
+  for (let k = 0; k < n; k++) {
+    let best = -1, bd = Infinity, rev = false;
+    for (let i = 0; i < n; i++) {
+      if (used[i]) continue;
+      const s = strokes[i], a = s[0], b = s[s.length - 1];
+      const d1 = (a[0] - px) ** 2 + (a[1] - py) ** 2;
+      if (d1 < bd) { bd = d1; best = i; rev = false; }
+      const d2 = (b[0] - px) ** 2 + (b[1] - py) ** 2;
+      if (d2 < bd) { bd = d2; best = i; rev = true; }
+    }
+    used[best] = 1;
+    const s = rev ? strokes[best].slice().reverse() : strokes[best];
+    out.push(s);
+    [px, py] = s[s.length - 1];
+  }
+  return out;
+}
+
+// Join a line onto the previous one when it starts where the previous ended (no pen lift).
+function mergeStrokes(strokes, tol) {
+  const out = [];
+  for (const s of strokes) {
+    const last = out[out.length - 1];
+    if (last && dist(last[last.length - 1], s[0]) <= tol) {
+      for (let i = 1; i < s.length; i++) last.push(s[i]);
+    } else out.push(s.slice());
+  }
+  return out;
+}
+
+function lengthToMM(str) {
+  const m = /^\s*([\d.]+(?:e[+-]?\d+)?)\s*(mm|cm|in|pt|pc|px)?\s*$/i.exec(str || "");
+  if (!m) return null;
+  const f = { mm: 1, cm: 10, in: 25.4, pt: 25.4 / 72, pc: 25.4 / 6, px: 25.4 / 96 };
+  return parseFloat(m[1]) * f[(m[2] || "px").toLowerCase()];
+}
+
+const toDM = (x) => new DOMMatrix([x.a, x.b, x.c, x.d, x.e, x.f]);
+
+// ---------- SVG -> lines in mm ----------
+const MAX_SAMPLES_PER_SHAPE = 50000;
+
+function extractStrokes(text, S) {
+  const warnings = [];
+  const doc = new DOMParser().parseFromString(text, "image/svg+xml");
+  if (doc.querySelector("parsererror") || doc.documentElement.localName !== "svg")
+    throw new Error("This isn't a valid SVG file.");
+
+  // Remove anything that could run code or load resources; it isn't plottable anyway.
+  const nImg = doc.querySelectorAll("image").length;
+  doc.querySelectorAll("script, foreignObject, image, style[src]").forEach((n) => n.remove());
+  for (const el of [doc.documentElement, ...doc.documentElement.querySelectorAll("*")])
+    for (const a of [...el.attributes]) if (/^on/i.test(a.name)) el.removeAttribute(a.name);
+
+  const svg = document.importNode(doc.documentElement, true);
+  const host = document.getElementById("host");
+  host.appendChild(svg);
+  try {
+    const nText = svg.querySelectorAll("text").length;
+    if (nText) warnings.push(`${nText} text element(s) skipped. Convert text to paths first (Inkscape: Path → Object to Path, or Extensions → Text → Hershey Text).`);
+    const nUse = svg.querySelectorAll("use").length;
+    if (nUse) warnings.push(`${nUse} cloned element(s) (<use>) skipped. In Inkscape: Edit → Clone → Unlink Clone.`);
+    if (nImg) warnings.push(`${nImg} embedded image(s) skipped. Bitmaps can't be plotted; trace them first (Path → Trace Bitmap).`);
+
+    const skip = "defs, clipPath, mask, marker, pattern, symbol";
+    const visible = (el) => {
+      for (let n = el; n && n !== host; n = n.parentElement)
+        if (getComputedStyle(n).display === "none") return false;
+      return getComputedStyle(el).visibility !== "hidden";
+    };
+    const shapes = [...svg.querySelectorAll("path, line, polyline, polygon, rect, circle, ellipse")]
+      .filter((el) => !el.closest(skip) && visible(el));
+    if (!shapes.length) throw new Error("Nothing to plot: no visible lines or shapes found.");
+
+    const rootCTM = svg.getScreenCTM();
+    if (!rootCTM) throw new Error("The browser couldn't lay out this SVG.");
+    const rootInv = toDM(rootCTM).inverse();
+    const rot = new DOMMatrix().rotate(parseFloat(S.rotate) || 0);
+    const mats = shapes.map((el) => rot.multiply(rootInv.multiply(toDM(el.getScreenCTM()))));
+    const tp = (m, x, y) => [m.a * x + m.c * y + m.e, m.b * x + m.d * y + m.f];
+
+    // Pass 1: rough bounding box, to choose the sampling step.
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    shapes.forEach((el, i) => {
+      const b = el.getBBox();
+      for (const [x, y] of [[b.x, b.y], [b.x + b.width, b.y], [b.x, b.y + b.height], [b.x + b.width, b.y + b.height]]) {
+        const p = tp(mats[i], x, y);
+        x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]);
+      }
+    });
+
+    // mm per SVG user unit, for "real size".
+    let mmPerUnit = 25.4 / 96;
+    const vb = (svg.getAttribute("viewBox") || "").trim().split(/[\s,]+/).map(Number);
+    const wmm = lengthToMM(svg.getAttribute("width"));
+    if (vb.length === 4 && vb[2] > 0 && wmm) mmPerUnit = wmm / vb[2];
+
+    const availW = S.areaW - 2 * S.margin, availH = S.areaH - 2 * S.margin;
+    const fitScale = (w, h) => {
+      const s = Math.min(w > 0 ? availW / w : Infinity, h > 0 ? availH / h : Infinity);
+      return isFinite(s) ? s : 1;
+    };
+    const roughScale = S.fit === "fit" ? fitScale(x1 - x0, y1 - y0) : mmPerUnit;
+    const stepU = Math.max(S.res, 0.01) / roughScale; // sampling step in user units
+
+    // Pass 2: sample every shape, splitting where a path jumps (a new subpath starts).
+    const strokes = [];
+    let capped = 0;
+    // Long paths with many subpaths are slow to measure, so measure each subpath on its own.
+    const tmp = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    svg.appendChild(tmp);
+    const NUM = /[+-]?(?:\d*\.\d+|\d+\.?)(?:[eE][+-]?\d+)?/g;
+    const pieces = [];
+    shapes.forEach((el, i) => {
+      const parts = el.localName === "path" ? (el.getAttribute("d") || "").match(/[Mm][^Mm]*/g) || [] : [];
+      if (parts.length < 2) { pieces.push([el, mats[i]]); return; }
+      let end = null;
+      for (let part of parts) {
+        if (part[0] === "m" && end) {
+          // Relative moveto: make it absolute so the subpath stands alone; the
+          // coordinate pairs after it stay relative line-tos.
+          NUM.lastIndex = 0;
+          const dx = NUM.exec(part), dy = dx && NUM.exec(part);
+          if (!dy) continue;
+          const rest = part.slice(NUM.lastIndex).trim();
+          part = `M${end[0] + parseFloat(dx[0])} ${end[1] + parseFloat(dy[0])}` +
+                 (rest && /^[\d.+-]/.test(rest) ? " l" : " ") + rest;
+        }
+        const geo = tmp.cloneNode();
+        geo.setAttribute("d", part);
+        svg.appendChild(geo);
+        const len = geo.getTotalLength();
+        const p = geo.getPointAtLength(len); // after "z" this is the subpath start, as the spec says
+        end = [p.x, p.y];
+        pieces.push([geo, mats[i]]);
+      }
+    });
+
+    for (const [el, m] of pieces) {
+      const total = el.getTotalLength();
+      if (!(total > 0)) continue;
+      const det = Math.sqrt(Math.abs(m.a * m.d - m.b * m.c)) || 1;
+      const localStep = stepU / det;
+      let n = Math.ceil(total / localStep);
+      if (n > MAX_SAMPLES_PER_SHAPE) { n = MAX_SAMPLES_PER_SHAPE; capped++; }
+      n = Math.max(n, 1);
+      const tiny = Math.min(localStep, total / n) * 0.01;
+      const P = (l) => { const p = el.getPointAtLength(l); return [p.x, p.y]; };
+      // A straight chord can't be longer than the curve it spans, so a much longer chord
+      // means a jump. The 1.5 factor absorbs browsers' approximate lengths (e.g. <circle>).
+      const cont = (a, pa, b, pb) => dist(pa, pb) <= (b - a) * 1.5 + tiny;
+
+      let cur = [];
+      const finish = () => { if (cur.length >= 2) strokes.push(cur.map((p) => tp(m, p[0], p[1]))); };
+
+      let a = 0, pa = P(0);
+      cur.push(pa);
+      for (let k = 1; k <= n; k++) {
+        const b = (total * k) / n, pb = P(b);
+        // Walk from a to b; each jump found ends the current line and starts a new one.
+        while (!cont(a, pa, b, pb)) {
+          let lo = a, plo = pa, hi = b;
+          for (let it = 0; it < 50 && hi - lo > tiny; it++) {
+            const mid = (lo + hi) / 2, pm = P(mid);
+            if (cont(lo, plo, mid, pm)) { lo = mid; plo = pm; } else hi = mid;
+          }
+          cur.push(plo); finish();
+          a = hi; pa = P(hi); cur = [pa];
+          if (b - a <= tiny) break;
+        }
+        if (dist(pa, pb) > 0 || cur.length === 1) cur.push(pb);
+        a = b; pa = pb;
+      }
+      finish();
+    }
+    if (capped) warnings.push(`${capped} very long shape(s) were drawn with less detail.`);
+    if (!strokes.length) throw new Error("Nothing to plot: all shapes have zero length.");
+
+    // Exact bounds -> final scale and placement in mm (Y flipped: SVG goes down, the plotter goes up).
+    x0 = Infinity; y0 = Infinity; x1 = -Infinity; y1 = -Infinity;
+    for (const s of strokes) for (const [x, y] of s) {
+      if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+    }
+    const scale = S.fit === "fit" ? fitScale(x1 - x0, y1 - y0) : mmPerUnit;
+    const dw = (x1 - x0) * scale, dh = (y1 - y0) * scale;
+    const offX = S.align === "center" ? (S.areaW - dw) / 2 : S.margin;
+    const offY = S.align === "center" ? (S.areaH - dh) / 2 : S.margin;
+    const mm = strokes.map((s) => simplify(s.map(([x, y]) => [(x - x0) * scale + offX, (y1 - y) * scale + offY]), 0.02));
+    return { strokes: mm, warnings, width: dw, height: dh };
+  } finally {
+    svg.remove();
+  }
+}
+
+// ---------- lines -> G-code ----------
+const fmt = (v) => String(Math.round(v * 1000) / 1000);
+const lines = (t) => t.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+const dwellTime = (cmds) => cmds.reduce((t, c) => { const m = /G0?4\s*P([\d.]+)/i.exec(c); return t + (m ? parseFloat(m[1]) : 0); }, 0);
+
+function convertSvg(name, text, S) {
+  const { strokes: raw, warnings, width, height } = extractStrokes(text, S);
+  let strokes = S.optimize ? orderStrokes(raw) : raw;
+  strokes = mergeStrokes(strokes, S.join || 0);
+
+  const errors = [];
+  const eps = 1e-6;
+  let outside = false;
+  for (const s of strokes) for (const [x, y] of s)
+    if (x < -eps || y < -eps || x > S.areaW + eps || y > S.areaH + eps) outside = true;
+  if (outside) errors.push(`The drawing (${fmt(width)} × ${fmt(height)} mm) doesn't fit the ${S.areaW} × ${S.areaH} mm area. Choose "Fit to the area" or a smaller SVG.`);
+
+  const up = lines(S.penUp), down = lines(S.penDown);
+  const safe = name.replace(/[()]/g, "");
+  const g = [
+    `(${safe} - generated ${new Date().toISOString().slice(0, 10)})`,
+    `(Drawing ${fmt(width)} x ${fmt(height)} mm in a ${S.areaW} x ${S.areaH} mm area, ${strokes.length} lines)`,
+    "(Zero = front-left corner of the drawable area. Set it with Reset Zero in UGS first.)",
+    "G21", "G90", ...up,
+  ];
+  let drawLen = 0, travelLen = 0, pos = [0, 0];
+  for (const s of strokes) {
+    travelLen += dist(pos, s[0]);
+    g.push(`G0 X${fmt(s[0][0])} Y${fmt(s[0][1])}`, ...down);
+    for (let i = 1; i < s.length; i++) {
+      drawLen += dist(s[i - 1], s[i]);
+      g.push(`G1 X${fmt(s[i][0])} Y${fmt(s[i][1])}` + (i === 1 ? ` F${S.feed}` : ""));
+    }
+    g.push(...up);
+    pos = s[s.length - 1];
+  }
+  if (S.park) { travelLen += dist(pos, [0, 0]); g.push("G0 X0 Y0"); }
+  g.push("M2");
+
+  const seconds = (drawLen / S.feed) * 60 + (travelLen / S.rapid) * 60 + strokes.length * (dwellTime(up) + dwellTime(down));
+  return { gcode: g.join("\n") + "\n", strokes, warnings, errors, width, height, drawLen, travelLen, seconds };
+}
+
+// ---------- preview ----------
+function drawPreview(canvas, r, S) {
+  const cssW = canvas.clientWidth || 300;
+  const pad = 10, k = (cssW - 2 * pad) / S.areaW;
+  const cssH = S.areaH * k + 2 * pad;
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = Math.round(cssW * dpr); canvas.height = Math.round(cssH * dpr);
+  canvas.style.height = cssH + "px";
+  const c = canvas.getContext("2d");
+  c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const css = getComputedStyle(document.documentElement);
+  const col = (n) => css.getPropertyValue(n).trim();
+  const X = (x) => pad + x * k, Y = (y) => pad + (S.areaH - y) * k;
+
+  c.fillStyle = col("--paper"); c.fillRect(X(0), Y(S.areaH), S.areaW * k, S.areaH * k);
+  c.strokeStyle = col("--line"); c.lineWidth = 1; c.strokeRect(X(0), Y(S.areaH), S.areaW * k, S.areaH * k);
+  if (S.margin > 0) {
+    c.setLineDash([3, 3]);
+    c.strokeRect(X(S.margin), Y(S.areaH - S.margin), (S.areaW - 2 * S.margin) * k, (S.areaH - 2 * S.margin) * k);
+    c.setLineDash([]);
+  }
+  if (!r) return;
+
+  c.strokeStyle = col("--travel"); c.globalAlpha = 0.7; c.lineWidth = 0.8; c.setLineDash([3, 3]);
+  c.beginPath();
+  let pos = [0, 0];
+  for (const s of r.strokes) { c.moveTo(X(pos[0]), Y(pos[1])); c.lineTo(X(s[0][0]), Y(s[0][1])); pos = s[s.length - 1]; }
+  if (S.park) { c.moveTo(X(pos[0]), Y(pos[1])); c.lineTo(X(0), Y(0)); }
+  c.stroke(); c.setLineDash([]); c.globalAlpha = 1;
+
+  c.strokeStyle = col("--ink"); c.lineWidth = 1.2; c.lineJoin = "round"; c.lineCap = "round";
+  c.beginPath();
+  for (const s of r.strokes) { c.moveTo(X(s[0][0]), Y(s[0][1])); for (let i = 1; i < s.length; i++) c.lineTo(X(s[i][0]), Y(s[i][1])); }
+  c.stroke();
+
+  c.fillStyle = col("--accent"); c.beginPath(); c.arc(X(0), Y(0), 3, 0, Math.PI * 2); c.fill();
+  c.font = "11px system-ui, sans-serif"; c.fillText("0,0", X(0) + 5, Y(0) - 4);
+}
+
+// ---------- UI ----------
+const entries = []; // { name, text, result, error, card }
+const cardsEl = document.getElementById("cards");
+
+function fmtTime(s) {
+  s = Math.round(s);
+  return s >= 3600 ? `${Math.floor(s / 3600)} h ${Math.floor((s % 3600) / 60)} min`
+       : s >= 60 ? `${Math.floor(s / 60)} min ${s % 60} s` : `${s} s`;
+}
+const ncName = (name) => name.replace(/\.svg$/i, "") + ".nc";
+
+function download(name, text) {
+  const url = URL.createObjectURL(new Blob([text], { type: "text/plain" }));
+  const a = document.createElement("a");
+  a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+
+function render(entry, S) {
+  const card = entry.card;
+  card.innerHTML = "";
+  const h = document.createElement("h3"); h.textContent = entry.name; card.appendChild(h);
+  const r = entry.result;
+  if (r) {
+    const st = document.createElement("div"); st.className = "stats";
+    st.textContent = `${fmt(r.width)} × ${fmt(r.height)} mm · ${r.strokes.length} lines · ` +
+      `${Math.round(r.drawLen)} mm drawn · ≈ ${fmtTime(r.seconds)}`;
+    card.appendChild(st);
+  }
+  const msgs = [...(entry.error ? [entry.error] : []), ...(r ? r.errors : [])];
+  for (const m of msgs) { const d = document.createElement("div"); d.className = "msg err"; d.textContent = m; card.appendChild(d); }
+  for (const m of r ? r.warnings : []) { const d = document.createElement("div"); d.className = "msg warn"; d.textContent = m; card.appendChild(d); }
+
+  const cv = document.createElement("canvas"); card.appendChild(cv);
+  const lg = document.createElement("div"); lg.className = "legend";
+  lg.innerHTML = '<span>drawn</span><span class="t">pen-up travel</span>'; card.appendChild(lg);
+
+  const act = document.createElement("div"); act.className = "actions";
+  const dl = document.createElement("button"); dl.className = "primary"; dl.textContent = "Download " + ncName(entry.name);
+  dl.disabled = !r || r.errors.length > 0;
+  dl.onclick = () => download(ncName(entry.name), r.gcode);
+  const rm = document.createElement("button"); rm.textContent = "Remove";
+  rm.onclick = () => { entries.splice(entries.indexOf(entry), 1); card.remove(); updateToolbar(); };
+  act.append(dl, rm); card.appendChild(act);
+  requestAnimationFrame(() => drawPreview(cv, r, S));
+}
+
+function processEntry(entry, S) {
+  try { entry.result = convertSvg(entry.name, entry.text, S); entry.error = null; }
+  catch (e) { entry.result = null; entry.error = e.message || String(e); }
+  render(entry, S);
+}
+
+function updateToolbar() {
+  document.getElementById("dlAll").disabled = !entries.some((e) => e.result && !e.result.errors.length);
+  document.getElementById("clear").disabled = !entries.length;
+}
+
+async function addFiles(fileList) {
+  const S = readSettings();
+  for (const f of fileList) {
+    const entry = { name: f.name, text: "", result: null, error: null, card: document.createElement("div") };
+    entry.card.className = "card";
+    cardsEl.appendChild(entry.card);
+    entries.push(entry);
+    if (!/\.svg$/i.test(f.name) && f.type !== "image/svg+xml") {
+      entry.error = "Not an SVG file."; render(entry, S); continue;
+    }
+    entry.text = await f.text();
+    processEntry(entry, S);
+  }
+  updateToolbar();
+}
+
+let timer = null;
+function onSettingsChange() {
+  clearTimeout(timer);
+  timer = setTimeout(() => {
+    const S = readSettings();
+    saveSettings(S);
+    for (const e of entries) if (e.text) processEntry(e, S);
+    updateToolbar();
+  }, 250);
+}
+
+writeSettings(loadSettings());
+document.getElementById("settings").addEventListener("input", onSettingsChange);
+document.getElementById("settings").addEventListener("change", onSettingsChange);
+document.getElementById("reset").onclick = () => { writeSettings(DEFAULTS); onSettingsChange(); };
+
+const drop = document.getElementById("drop");
+const fileInput = document.getElementById("file");
+document.getElementById("pick").onclick = () => fileInput.click();
+fileInput.onchange = () => { addFiles([...fileInput.files]); fileInput.value = ""; };
+window.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("over"); });
+window.addEventListener("dragleave", (e) => { if (!e.relatedTarget) drop.classList.remove("over"); });
+window.addEventListener("drop", (e) => {
+  e.preventDefault(); drop.classList.remove("over");
+  if (e.dataTransfer.files.length) addFiles([...e.dataTransfer.files]);
+});
+
+document.getElementById("dlAll").onclick = () => {
+  entries.filter((e) => e.result && !e.result.errors.length)
+    .forEach((e, i) => setTimeout(() => download(ncName(e.name), e.result.gcode), i * 400));
+};
+document.getElementById("clear").onclick = () => { entries.length = 0; cardsEl.innerHTML = ""; updateToolbar(); };
+window.addEventListener("resize", () => { const S = readSettings(); for (const e of entries) render(e, S); });
+</script>
+</body>
+</html>

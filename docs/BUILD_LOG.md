@@ -1,12 +1,5 @@
 # Build Log
 
-Notes for the article. Write in it **right after** each work session, while you still remember the details. Short notes are fine; they don't need to be polished.
-
-> **Tips**
-> - Save photos as `photos/<phase>_<short-description>.jpg` (for example `photos/P1_parts-laid-out.jpg`).
-> - Take "before" and "after" photos, and photograph failures too. Mistakes make good article material.
-> - Write down exact numbers: settings, measurements, times, costs.
-
 ---
 
 ## Article outline
@@ -261,50 +254,39 @@ Pen Down: M3 S150; G4 P0.25; M5
 
 ## P6 — Calibration & first plot
 
-**Dates:** &nbsp;&nbsp; **Time spent:** &nbsp;&nbsp; **Cost this phase:**
+**Dates:**11/17/2026 &nbsp;&nbsp; **Time spent:** &nbsp;&nbsp; **Cost this phase:** US$7.9
 
-**Goal:**
+**Goal:** Calibrate the axis acceleration and step. Fine tune the pen up and down. Plot initial and simple things.
 
-**Calibration:**
-| Axis | Commanded | Measured | Old steps/mm | New steps/mm |
-|---|---|---|---|---|
-| X | 100 mm | | | |
-| Y | 100 mm | | | |
+**What I did:** 
+- 11/17/2026: I realized that I did not know what microstepping was and how to set those. It is set by some jumpers in the CNC, connecting M0, M1 and M2. I checked if the movements were calibrated, the home, and the direction of those. Initially the driver from the Y axis was not ok, so I swapped the drivers and now they work ok. The maximum area is 20 cm x 20 cm, set on `$130/$131`.
+- 11/19/2026: Discovered a way to calibrate pen up an pen down. To lift it: M3 S150 G4 P0.25. To make it down: M3 S0 G4 P0.3 . When trying to plot the first time, the gcode gave by Claude started the movement and stopped everything, only the pen was lifting. Due to the dimmensions of the extrusions, the printable area was reduced to 180 x 160 mm (Y x X).
+- 11/20/2026: Attempt to make the square and the circle ended up with some issues because the Vref was not correct. Now it is set to 0.55 in both motors and is running smooth. Plotted a square and a circle. The pen is unlevelled, maybe something under it will help. Claude insisted in using M5 to stop the pen lifter, but it is not necessary.
+- 11/23/2026: Trying to set up the pen writing, but the pen does not want to keep a continuous stay in the paper. I'll print a holder from another project to try it out. The Y axis was reversed, creating mirrored draws; fixed by setting `$3=2`.
+- 11/24/2026: Printed a new pen-holder and tested. Decided to buy a 180° servo (SG90) to replace the 360° MG90S. The 360° servo only controls speed, not position, so the pen lift needs timed moves (`M3 S… G4 P…`) that turn a different amount each time: the pen pressure changes across the page, the servo pushes the pen down, and the arm can even flip to the other side and reverse up/down. A 180° servo goes to an angle and holds it, so pen up/down become a single `M3 S<angle>` each. Until it arrives, I keep prototyping with the 360° one (pen up `M3 S150 G4 P0.25 M5`, pen down `M3 S60 G4 P0.4 M5`). When the SG90 is installed, don't use `M5` after pen up: the modified firmware cuts the signal on `M5`, and a 180° servo would go limp and drop the pen.
 
-| Setting | Value |
-|---|---|
-| Max speed X / Y | |
-| Acceleration X / Y | |
-| Travel X / Y | |
-| Pen up / down | |
-
-**First plot:** date: &nbsp;&nbsp; what it drew: &nbsp;&nbsp; how it turned out:
-
-**Problems & fixes:**
-| Problem | Cause | Fix |
-|---|---|---|
-| | | |
+**First plot:** date: &nbsp;&nbsp; what it drew: "Hello World!" &nbsp;&nbsp; how it turned out:
 
 **Photos / videos:**
-- [ ] 🎯 First plot (video!)
-
-**What I learned:**
--
-
-**Quote for the article:**
->
+- 🎯 First plot (video!)
 
 ---
 
 ## P7 — Software pipeline
 
-**Dates:** &nbsp;&nbsp; **Time spent:** &nbsp;&nbsp; **Cost this phase:**
+**Dates:** 11/24/2026 &nbsp;&nbsp; **Time spent:** &nbsp;&nbsp; **Cost this phase:** US$ 0
 
-**Goal:**
+**Goal:** Have an easy way to turn any SVGs and texts into G-code for UGS, without writing it by hand.
+
+**What I did:**
+- 11/24/2026: The plan was to use vpype, but I wanted something simpler: just drop the SVG and get the G-code. Claude made a converter as a single web page (`software/svg2gcode.html`) that runs in the browser, with nothing to install. It shows a preview of the drawing inside the 160 x 180 mm area, with the pen-up moves dashed, the size and how long it will take. The pen commands are the ones from the 360° servo for now, and can be changed in the page when the SG90 arrives. Tested it and it worked.
 
 **Workflow:**
 ```
-(commands / steps used)
+1. Make or export the drawing as SVG (Inkscape). Text must be converted: Path > Object to Path, or Extensions > Text > Hershey Text
+2. Open software/svg2gcode.html in the browser and drop the SVG
+3. Check the preview and download the .nc file
+4. UGS: move the pen to the front-left corner, Reset Zero, open the file and Send
 ```
 
 **Pen tests:**
@@ -319,12 +301,6 @@ Pen Down: M3 S150; G4 P0.25; M5
 
 **Photos / videos:**
 - [ ] Pen test sheet
-
-**What I learned:**
--
-
-**Quote for the article:**
->
 
 ---
 

@@ -53,19 +53,19 @@ The phases match [TIMELINE.md](TIMELINE.md). After each phase, write it up in [B
 - [X] Power on and jog: check the direction of each axis (`$3` setting)
 
 ## P6 — Calibration & first plot 🎯
-- [ ] Calibrate steps/mm for X and Y (`$100`, `$101`). Command 100 mm, measure the result, correct the value
-- [ ] Set the maximum speed and acceleration (`$110/$111`, `$120/$121`)
-- [ ] Set the soft limits and travel to the A4 area (`$130/$131`)
-- [ ] Fine-tune the pen-up and pen-down positions and the pause after a pen move
-- [ ] Optional: set up homing (`$22`)
-- [ ] Plot a 100 mm square and a circle, and check the size, squareness and backlash
+- [X] Calibrate steps/mm for X and Y (`$100`, `$101`). Command 100 mm, measure the result, correct the value
+- [X] Set the maximum speed and acceleration (`$110/$111`, `$120/$121`)
+- [X] Set the soft limits and travel to the A4 area (`$130/$131`)
+- [X] Fine-tune the pen-up and pen-down positions and the pause after a pen move
+- [X] Plot a square and a circle, and check the size, squareness and backlash
 - [ ] **First real drawing** 📸
 
 ## P7 — Software pipeline
-- [ ] Install Inkscape
-- [ ] Install vpype + vpype-gcode (Python)
-- [ ] Write a vpype G-code profile for this machine (servo pen-up/down commands, feed rates, A4 origin)
-- [ ] Workflow: SVG → vpype (`linemerge`, `linesort`, `layout a4`) → G-code → UGS
+- [X] Install Inkscape
+- [X] Build an SVG → G-code converter instead of vpype: [software/svg2gcode.html](../software/svg2gcode.html) (drop SVGs, preview, download G-code)
+- [X] Set the machine profile in the converter: 160 × 180 mm area, pen-up/down commands, feed rate
+- [X] Workflow: SVG → svg2gcode.html → `.nc` → UGS (Reset Zero at the front-left corner, then Send)
+- [ ] When the SG90 arrives, update the pen-up/down commands in the converter (no `M5` after pen up)
 - [ ] Test plots: line art, text in a Hershey font, a hatched fill
 - [ ] Test different pens and speeds, and write down the best combinations
 
