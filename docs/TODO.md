@@ -65,7 +65,7 @@ The phases match [TIMELINE.md](TIMELINE.md). After each phase, write it up in [B
 - [X] Build an SVG → G-code converter instead of vpype: [software/svg2gcode.html](../software/svg2gcode.html) (drop SVGs, preview, download G-code)
 - [X] Set the machine profile in the converter: 160 × 180 mm area, pen-up/down commands, feed rate
 - [X] Workflow: SVG → svg2gcode.html → `.nc` → UGS (Reset Zero at the front-left corner, then Send)
-- [ ] When the SG90 arrives, update the pen-up/down commands in the converter (no `M5` after pen up)
+- [X] When the SG90 arrives, update the pen-up/down commands in the converter (no `M5` after pen up)
 - [ ] Test plots: line art, text in a Hershey font, a hatched fill
 - [ ] Test different pens and speeds, and write down the best combinations
 

@@ -11,8 +11,9 @@ CAP_HEIGHT_MM = 20.0      # height of capital letters
 START_X, BASELINE_Y = 10.0, 80.0   # where the text starts (mm, inside 160 x 180 area)
 FEED = 1500               # drawing speed, mm/min
 
-PEN_UP = ["M3 S150", "G4 P0.25", "M5"]
-PEN_DOWN = ["M3 S60", "G4 P0.4", "M5"]
+# SG90 180-degree servo. No M5: it cuts the servo signal and the pen would drop.
+PEN_UP = ["M3 S50", "G4 P0.2"]
+PEN_DOWN = ["M3 S90", "G4 P0.2"]
 
 
 def ellipse(cx, cy, rx, ry, a0, a1, n=36):
