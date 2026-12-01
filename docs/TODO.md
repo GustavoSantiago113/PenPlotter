@@ -102,9 +102,8 @@ The phases match [TIMELINE.md](TIMELINE.md). After each phase, write it up in [B
 - [ ] Plot again until I'm happy with it
 
 ## P8 — Final testing & showcase ✅
-- [ ] Long reliability test: a plot of 30 minutes or more
+- [ ] Long reliability test: a plot of 30 minutes or more on an A4 page - A plot of a sorghum panicle as a technical drawing, with the writing using my letter.
 - [ ] Fix any problems (slipping belt, loose screws, servo jitter)
-- [ ] Final piece: an A4 page written in my handwriting font 📸🎥
 - [ ] Final photos and a timelapse video for the article
 
 ## P9 — Article
