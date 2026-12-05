@@ -4,6 +4,7 @@
   bench_2_text.nc        Hershey Sans 1-stroke text from 3 to 12 mm
   bench_3_hatch.nc       hatched fills: line spacing 0.4-2 mm, angles, cross-hatch
   bench_4_pens_speeds.nc the same test pattern at F500 ... F4000 (run once per pen)
+  pen_height_test.nc     cross + circle at the four corners and the centre (pen height check)
 
 Run:  python gcode/benchmark.py      -> files go to gcode/benchmark/
 The Hershey font is read from Inkscape's install folder (HersheySans1.svg).
@@ -13,12 +14,14 @@ import re
 from pathlib import Path
 
 AREA_W, AREA_H = 160.0, 180.0
-FEED = 1500                       # default drawing speed, mm/min
+FEED = 4000                       # default drawing speed, mm/min
 RAPID = 5000                      # $110/$111, used only for the time estimate
 # 180-degree servo: each command goes to an angle and holds it.
-# No M5/M2: they cut the servo signal and the pen would drop. Files always end with pen up.
-PEN_UP = ["M3 S90", "G4 P0.4"]
-PEN_DOWN = ["M3 S250", "G4 P0.4"]
+# No M5/M2: they cut the servo signal and the pen would drop.
+# Pen up between strokes is S150 (a few mm above the paper); files end with M3 S90 (fully up).
+PEN_UP = ["M3 S150", "G4 P0.4"]
+PEN_PARK = "M3 S90"
+PEN_DOWN = ["M3 S230", "G4 P0.4"]
 PEN_PAUSE_S = sum(float(c.split("P")[1]) for c in PEN_UP + PEN_DOWN if c.startswith("G4"))
 SEG_MM = 0.5                      # curve resolution
 
@@ -177,7 +180,7 @@ class Sheet:
                 pos = s[-1]
                 xs += [p[0] for p in s]
                 ys += [p[1] for p in s]
-        out += ["G0 X0 Y0", PEN_UP[0]]
+        out += ["G0 X0 Y0", PEN_PARK]
         assert min(xs) >= 0 and max(xs) <= AREA_W and min(ys) >= 0 and max(ys) <= AREA_H, \
             f"{name}: outside the area (X{min(xs):.1f}-{max(xs):.1f} Y{min(ys):.1f}-{max(ys):.1f})"
         out.insert(3, f"(Drawing {draw / 1000:.2f} m, {lifts} pen lifts, about {t / 60:.0f} min "
@@ -279,10 +282,22 @@ def pens_speeds(font):
     return s
 
 
+def pen_height(font):
+    """Cross + circle 10 mm in from each corner and at the centre: all five should look the same."""
+    s = Sheet("Pen height test - cross and circle at the four corners and the centre")
+    inset = 10
+    for fx, fy in ((0, 1), (1, 1), (0.5, 0.5), (0, 0), (1, 0)):
+        x = inset + fx * (AREA_W - 2 * inset)
+        y = inset + fy * (AREA_H - 2 * inset)
+        s.add([[(x - 5, y), (x + 5, y)], [(x, y - 5), (x, y + 5)], arc(x, y, 3)])
+    return s
+
+
 def main():
     font = Font(FONT_FILE)
     for name, fn in (("bench_1_line_art.nc", line_art), ("bench_2_text.nc", text_sheet),
-                     ("bench_3_hatch.nc", hatch_sheet), ("bench_4_pens_speeds.nc", pens_speeds)):
+                     ("bench_3_hatch.nc", hatch_sheet), ("bench_4_pens_speeds.nc", pens_speeds),
+                     ("pen_height_test.nc", pen_height)):
         fn(font).write(name)
 
 

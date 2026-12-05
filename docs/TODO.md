@@ -73,15 +73,12 @@ The phases match [TIMELINE.md](TIMELINE.md). After each phase, write it up in [B
 Goal: plot straight from [software/svg2gcode.html](../software/svg2gcode.html), with no separate G-code file and no UGS.
 - [X] Add a **Plotter** panel to the page: Connect over USB (Web Serial, Chrome/Edge), jog arrows, Set origin here, Pen up/down, Unlock, GRBL console
 - [X] **Plot** button on each drawing: streams the G-code to GRBL with a progress bar, time left, Pause (after the current line, pen up) and Stop
-- [ ] Test on the machine: Connect (close UGS first), jog, Set origin, Pen up/down, `$$` in the console
-- [ ] Plot the square and circle from the page and compare it with the UGS plot
-- [ ] Test Pause → Resume in the middle of a plot, and Stop (then Pen up)
+- [X] Test on the machine: Connect (close UGS first), jog, Set origin, Pen up/down, `$$` in the console
+- [X] Plot the square and circle from the page and compare it with the UGS plot
+- [X] Test Pause → Resume in the middle of a plot, and Stop (then Pen up)
 - [ ] Plot one long benchmark (`bench_3_hatch`) from the page with no errors
 - [X] Drop a **PDF** to plot its text: each page is converted to SVG in the browser (MuPDF), letters as outlines. Write the text in Word/Docs with my font → Save as PDF → drop it
-- [ ] Plot a PDF paragraph in my font with "Real size from the SVG" and check that the size matches the document
-- [ ] Add the missing á, ç, ã glyphs to the font (they're not in `font/test.ttf`), then generate the .ttf again
-- [ ] Write the results in BUILD_LOG.md (P8) and update the workflow
-- [ ] Maybe: a text box in the page that writes with my font directly, with no PDF step
+- [ ] Plot a PDF paragraph in a Hershey font with "Real size from the SVG" and check that the size matches the document
 
 ## F1 — Font: template
 - [X] Decide on the characters: A–Z, a–z, 0–9, accents (á à â ã é ê í ó ô õ ú ç), punctuation
@@ -111,12 +108,12 @@ Goal: plot straight from [software/svg2gcode.html](../software/svg2gcode.html), 
 - [X] Double-click the .ttf to install it, then test it in a word processor
 
 ## F5 — Font: plotter integration
-- [ ] Plot a test paragraph in my font
-- [ ] Fix letters that look wrong (size, joins, spacing)
-- [ ] Plot again until I'm happy with it
+- [X] Plot a test paragraph in my font
+- [X] Fix letters that look wrong (size, joins, spacing)
+- [X] Plot again until I'm happy with it
 
 ## P9 — Final testing & showcase ✅
-- [ ] Long reliability test: a plot of 30 minutes or more on an A4 page - A plot of a sorghum panicle as a technical drawing, with the writing using my letter.
+- [ ] Long reliability test: a plot of 30 minutes or more on an A4 page - A plot of a sorghum panicle as a technical drawing, with the writing using Hershey.
 - [ ] Fix any problems (slipping belt, loose screws, servo jitter)
 - [ ] Final photos and a timelapse video for the article
 

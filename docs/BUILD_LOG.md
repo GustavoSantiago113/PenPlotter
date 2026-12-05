@@ -254,7 +254,7 @@ Pen Down: M3 S150; G4 P0.25; M5
 
 ## P6 — Calibration & first plot
 
-**Dates:**11/17/2026 &nbsp;&nbsp; **Time spent:** &nbsp;&nbsp; **Cost this phase:** US$7.9
+**Dates:**11/17/2026 → 12/01/2026 &nbsp;&nbsp; **Time spent:** 15 days &nbsp;&nbsp; **Cost this phase:** US$7.9
 
 **Goal:** Calibrate the axis acceleration and step. Fine tune the pen up and down. Plot initial and simple things.
 
@@ -283,7 +283,7 @@ Pen Down: M3 S150; G4 P0.25; M5
 
 ## P7 — Software pipeline
 
-**Dates:** 11/24/2026 &nbsp;&nbsp; **Time spent:** &nbsp;&nbsp; **Cost this phase:** US$ 0
+**Dates:** 11/24/2026 → 12/04/2026 &nbsp;&nbsp; **Time spent:** 11 days &nbsp;&nbsp; **Cost this phase:** US$ 0
 
 **Goal:** Have an easy way to turn any SVGs and texts into G-code for UGS, without writing it by hand.
 
@@ -332,30 +332,40 @@ Pen Down: M3 S150; G4 P0.25; M5
 **What I did:**
 - 12/01/2026: The converter page now talks to the Arduino directly over USB (Web Serial, works in Chrome and Edge, nothing to install). It got a **Plotter** panel with Connect, jog arrows, Set origin here (same as UGS's Reset Zero), Pen up/down (using the pen commands from the settings), Unlock and a small GRBL console. Every drawing card has a **Plot** button that sends the G-code to GRBL, with a progress bar and the time left. **Pause** waits until the current line is finished and the pen is up, so the 360° servo is never left turning. **Stop** stops the machine right away (the pen may stay down, so click Pen up after). The page asks to keep the screen awake while plotting. The Download button is still there if I ever need UGS.
 - 12/01/2026: The page also accepts **PDF** files, for text. Write the text in Word/Docs with my font, save as PDF and drop it in: each page becomes a drawing card (up to 20 pages). The PDF is converted to SVG inside the browser with MuPDF (loaded from the internet the first time), with the letters turned into outlines. "Real size from the SVG" keeps the font size from the document. As part of this, the converter now also handles cloned elements (`<use>`, which is how PDFs place each letter, and Inkscape clones), and skips white or invisible shapes (like a PDF's white page background). Tested with a PDF in my font: it came out at the right size. Each letter is drawn as its outline (two lines around the stroke), because the font was made with Trace Bitmap. Also found that `font/test.ttf` has no á, ç or ã: they need to be added in FontForge.
-- (date): First test on the machine:
+- 12/05/2026: First test on the machine.
+- 12/05/2026: The Clear button did not always clear the files I uploaded: while a PDF was still loading it stayed disabled, and pages that finished loading came back after clearing. Fixed. The page now also accepts **G-code** files (`.nc`), so I can preview and plot the square and circle and the benchmarks straight from the page, exactly as they are.
+- 12/05/2026: Pen up was `M3 S90`, which sends the pen all the way to the top. The pen falls from higher, lands hard and leaves small marks at the start of the lines. Changed pen up to `M3 S150` (a few mm above the paper). The files still end with `M3 S90`, so the pen goes fully up when the plot is done.
+- 12/05/2026: When I pressed **Stop**, the plot panel did not close and Pen up/down stopped working. Stop resets GRBL, and after a reset in the middle of a move GRBL is locked (ALARM:3) and the servo gets no signal, so the pen drops. Now Stop waits for GRBL to restart, unlocks it (`$X`), lifts the pen and closes the panel. Finished plots have a Close button.
+- 12/05/2026: The servo stopped moving at all. Most likely it burned: pen down was `M3 S250`, which in this firmware is a 0.38 ms pulse, shorter than the SG90 range, so the servo kept pushing against its own end stop every time the pen was down. Replaced it. The new servo stops moving at `S250`, so pen down is now `M3 S230`, two steps before the end. I also added a limit in the firmware (`RC_SERVO_MIN_PWM` in `spindle_control.c`): anything above S230 is treated as S230, so no file or typo can push the servo past its range again (it needs a re-flash of the Arduino).
+- 12/05/2026: Text from PDFs came out hollow, even with a Hershey font installed in Word. A font file (.ttf) can only store closed shapes, so a "single-line" font in Word is really a thin outline around each stroke, and the plotter goes around it. First added a **Fill shapes with lines** option (hatches the inside of the letters, 0.5 mm spacing). Then a better fix: a **PDF text** option that reads the text, position and size of every letter from the PDF and draws it again with a single-line font (Hershey Sans, Hershey Script, EMS Readability or EMS Allure, the same fonts Inkscape's Hershey Text uses). Drawings in the PDF stay as they are. Now I write in Word, save as PDF, drop it and get real single-line text.
+- 12/05/2026: Decided to drop the final page in my font. The font was made with Trace Bitmap, so every letter is an outline and plots as two lines around each stroke, and I like the Hershey font better on paper. The final piece will be written with a Hershey font.
 
 **Workflow (new):**
 ```
 1. Open software/svg2gcode.html in Chrome/Edge, close UGS, click Connect and pick the Arduino's port
 2. Lift the pen, jog to the front-left corner, click Set origin here
-3. Drop the SVG (drawings) or PDF (text written in Word/Docs with my font) and check the preview
+3. Drop the SVG (drawings), PDF (text written in Word/Docs, drawn with the font chosen under "PDF text") or .nc file and check the preview
 4. Click Plot (keep the tab open until it finishes)
 ```
 
 **Tests:**
 | Test | Result |
 |---|---|
-| Connect, jog, Set origin, Pen up/down | |
-| Square and circle (same as with UGS?) | |
-| Pause → Resume mid-plot | |
-| Stop, then Pen up | |
-| Long plot (bench_3_hatch) | |
-| Text from a PDF in my font (size matches the document?) | |
+| Connect, jog, Set origin, Pen up/down | Worked |
+| Square and circle (same as with UGS?) | Better than from UGS |
+| Pause → Resume mid-plot | Worked |
+| Stop, then Pen up | When pressed stop, the the dialog was not cleared, and the Pen Up and Down did not work anymore. Claude fixed it |
+| Long plot (bench_3_hatch) | Worked fine, just a problem with the uneveness of the pen height |
+| Text from a PDF in a Hershey and my font | Plotted, I like Hershey font better|
 
-**Problems & fixes:**
-| Problem | Cause | Fix |
-|---|---|---|
-| | | |
+**Photos / videos:**
+- Comparison square and circle:
+
+UGS:
+<img width = "500px" src="../images/sc_UGS.jpg">
+
+Software:
+<img width = "500px" src="../images/sc_software.jpg">
 
 ---
 
@@ -370,16 +380,12 @@ Pen Down: M3 S150; G4 P0.25; M5
 - F2 Handwriting & scan: Wrote first on pencil and after used a pen to write over it. Scanned using the smartphone camera.
 - F3 SVG font in Inkscape (trace, glyphs): Imported to Inkscape, outlined the letters and converted to SVG. Created the font name, and made the glyph for each character.
 - F4 Export to .ttf (FontForge / IcoMoon): File .ttf created. I struggled a little bit to increase the font size, regulate space between letters and space between words, but in the end, it work out.
-- F5 Plotter integration:
+- F5 Plotter integration: Plotted a test paragraph in my font from a PDF. It works, but every letter is an outline (two lines around each stroke), because the font was made with Trace Bitmap. Compared with the Hershey font, I like Hershey better, so I dropped the final page in my font: the final piece is written with a Hershey font. A single-line version of my font would need the letters traced again with Centerline tracing; maybe after the deadline. But I still have my font to be used on texts or documents.
 
 **Tools used:**
 - A smartphone camera to scan.
 - Inkscape to vectorize.
-
-**Problems & fixes:**
-| Problem | Cause | Fix |
-|---|---|---|
-| | | |
+- FontForge to convert to .tff
 
 **Photos / videos:**
 
@@ -390,9 +396,6 @@ Pen Down: M3 S150; G4 P0.25; M5
 - Filled template
 
 <img width = "500px" src="../images/template_1.jpg">
-
-- [ ] Side by side: my handwriting vs. the plotter's
-- [ ] Plotter writing in my font (video!)
 
 ---
 

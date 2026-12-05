@@ -36,7 +36,7 @@ gantt
     section Milestones
     Parts ordered                 :milestone, m1, 2026-10-26, 0d
     First plot                    :milestone, m2, 2026-11-22, 0d
-    Text in my font plotted       :milestone, m3, 2026-12-06, 0d
+    Text plotted (Hershey font)   :milestone, m3, 2026-12-06, 0d
     Deadline                      :milestone, m4, 2026-12-12, 0d
 ```
 
@@ -49,7 +49,7 @@ gantt
 | 3 | Nov 9 – 15 | **P3** Firmware · **P4** Assembly | **F3** Lowercase | Frame assembled |
 | 4 | Nov 16 – 22 | **P5** Wiring · **P6** Calibration | **F3** Uppercase, numbers, accents | 🎯 **First plot (Nov 22)** |
 | 5 | Nov 23 – 29 | **P7** Software pipeline | **F4** Export to .ttf (FontForge) | Full SVG → plot workflow working |
-| 6 | Nov 30 – Dec 6 | **P8** Fixes and reliability | **F5** Plot and fix letters | 🎯 **Text plotted in my font (Dec 6)** |
+| 6 | Nov 30 – Dec 6 | **P8** Fixes and reliability | **F5** Plot and fix letters | 🎯 **Text plotted, Hershey font (Dec 6)** |
 | 7 | Dec 7 – 12 | **P8** Spare time, final piece, photos · **P9** Article outline | Final polish | ✅ **Done (Dec 12)** |
 
 ## Risks
