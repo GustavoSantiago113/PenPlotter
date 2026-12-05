@@ -15,11 +15,10 @@ from pathlib import Path
 AREA_W, AREA_H = 160.0, 180.0
 FEED = 1500                       # default drawing speed, mm/min
 RAPID = 5000                      # $110/$111, used only for the time estimate
-# 360-degree MG90S servo (speed, not position): turn for a set time, then stop.
-# Pen up ends with the servo's stop pulse (S70) so it holds the pen up; M5 would let it go limp.
-# Pen down ends with M5: the servo goes limp and the pen rests on the paper by its own weight.
-PEN_UP = ["M3 S150", "G4 P0.25", "M3 S70"]
-PEN_DOWN = ["M3 S60", "G4 P0.4", "M5"]
+# 180-degree servo: each command goes to an angle and holds it.
+# No M5/M2: they cut the servo signal and the pen would drop. Files always end with pen up.
+PEN_UP = ["M3 S90", "G4 P0.4"]
+PEN_DOWN = ["M3 S250", "G4 P0.4"]
 PEN_PAUSE_S = sum(float(c.split("P")[1]) for c in PEN_UP + PEN_DOWN if c.startswith("G4"))
 SEG_MM = 0.5                      # curve resolution
 
@@ -178,7 +177,7 @@ class Sheet:
                 pos = s[-1]
                 xs += [p[0] for p in s]
                 ys += [p[1] for p in s]
-        out += ["G0 X0 Y0"]
+        out += ["G0 X0 Y0", PEN_UP[0]]
         assert min(xs) >= 0 and max(xs) <= AREA_W and min(ys) >= 0 and max(ys) <= AREA_H, \
             f"{name}: outside the area (X{min(xs):.1f}-{max(xs):.1f} Y{min(ys):.1f}-{max(ys):.1f})"
         out.insert(3, f"(Drawing {draw / 1000:.2f} m, {lifts} pen lifts, about {t / 60:.0f} min "

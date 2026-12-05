@@ -11,9 +11,10 @@ CAP_HEIGHT_MM = 20.0      # height of capital letters
 START_X, BASELINE_Y = 10.0, 80.0   # where the text starts (mm, inside 160 x 180 area)
 FEED = 1500               # drawing speed, mm/min
 
-# SG90 180-degree servo. No M5: it cuts the servo signal and the pen would drop.
-PEN_UP = ["M3 S50", "G4 P0.2"]
-PEN_DOWN = ["M3 S90", "G4 P0.2"]
+# 180-degree servo: each command goes to an angle and holds it.
+# No M5/M2: they cut the servo signal and the pen would drop. Files always end with pen up.
+PEN_UP = ["M3 S90", "G4 P0.4"]
+PEN_DOWN = ["M3 S250", "G4 P0.4"]
 
 
 def ellipse(cx, cy, rx, ry, a0, a1, n=36):
@@ -59,7 +60,7 @@ def main():
             out += PEN_UP
             max_x = max(max_x, *(p[0] for p in pts))
         x += advance * s
-    out += ["G0 X0 Y0", "M2"]
+    out += ["G0 X0 Y0", PEN_UP[0]]
 
     assert max_x <= 160 and BASELINE_Y + s <= 180, "text does not fit the 160 x 180 mm area"
     path = Path(__file__).with_name("hello_world.nc")

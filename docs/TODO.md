@@ -58,7 +58,7 @@ The phases match [TIMELINE.md](TIMELINE.md). After each phase, write it up in [B
 - [X] Set the soft limits and travel to the A4 area (`$130/$131`)
 - [X] Fine-tune the pen-up and pen-down positions and the pause after a pen move
 - [X] Plot a square and a circle, and check the size, squareness and backlash
-- [ ] **First real drawing** 📸
+- [X] **First real drawing** 📸
 
 ## P7 — Software pipeline
 - [X] Install Inkscape
@@ -66,8 +66,22 @@ The phases match [TIMELINE.md](TIMELINE.md). After each phase, write it up in [B
 - [X] Set the machine profile in the converter: 160 × 180 mm area, pen-up/down commands, feed rate
 - [X] Workflow: SVG → svg2gcode.html → `.nc` → UGS (Reset Zero at the front-left corner, then Send)
 - [X] When the SG90 arrives, update the pen-up/down commands in the converter (no `M5` after pen up)
-- [ ] Test plots: line art, text in a Hershey font, a hatched fill
-- [ ] Test different pens and speeds, and write down the best combinations
+- [X] Test plots: line art, text in a Hershey font, a hatched fill: `gcode/benchmark/bench_1_line_art.nc`, `bench_2_text.nc`, `bench_3_hatch.nc` (made by `gcode/benchmark.py`)
+- [X] Test different pens and speeds and write down the best combinations: `gcode/benchmark/bench_4_pens_speeds.nc`, one sheet per pen, results in the "Pen tests" table in BUILD_LOG.md
+
+## P8 — One-tool pipeline (drop UGS)
+Goal: plot straight from [software/svg2gcode.html](../software/svg2gcode.html), with no separate G-code file and no UGS.
+- [X] Add a **Plotter** panel to the page: Connect over USB (Web Serial, Chrome/Edge), jog arrows, Set origin here, Pen up/down, Unlock, GRBL console
+- [X] **Plot** button on each drawing: streams the G-code to GRBL with a progress bar, time left, Pause (after the current line, pen up) and Stop
+- [ ] Test on the machine: Connect (close UGS first), jog, Set origin, Pen up/down, `$$` in the console
+- [ ] Plot the square and circle from the page and compare it with the UGS plot
+- [ ] Test Pause → Resume in the middle of a plot, and Stop (then Pen up)
+- [ ] Plot one long benchmark (`bench_3_hatch`) from the page with no errors
+- [X] Drop a **PDF** to plot its text: each page is converted to SVG in the browser (MuPDF), letters as outlines. Write the text in Word/Docs with my font → Save as PDF → drop it
+- [ ] Plot a PDF paragraph in my font with "Real size from the SVG" and check that the size matches the document
+- [ ] Add the missing á, ç, ã glyphs to the font (they're not in `font/test.ttf`), then generate the .ttf again
+- [ ] Write the results in BUILD_LOG.md (P8) and update the workflow
+- [ ] Maybe: a text box in the page that writes with my font directly, with no PDF step
 
 ## F1 — Font: template
 - [X] Decide on the characters: A–Z, a–z, 0–9, accents (á à â ã é ê í ó ô õ ú ç), punctuation
@@ -101,12 +115,12 @@ The phases match [TIMELINE.md](TIMELINE.md). After each phase, write it up in [B
 - [ ] Fix letters that look wrong (size, joins, spacing)
 - [ ] Plot again until I'm happy with it
 
-## P8 — Final testing & showcase ✅
+## P9 — Final testing & showcase ✅
 - [ ] Long reliability test: a plot of 30 minutes or more on an A4 page - A plot of a sorghum panicle as a technical drawing, with the writing using my letter.
 - [ ] Fix any problems (slipping belt, loose screws, servo jitter)
 - [ ] Final photos and a timelapse video for the article
 
-## P9 — Article
+## P10 — Article
 - [ ] Keep BUILD_LOG.md up to date after every phase
 - [ ] Collect photos and videos in a single folder
 - [ ] Write an outline from the log

@@ -264,12 +264,20 @@ Pen Down: M3 S150; G4 P0.25; M5
 - 11/20/2026: Attempt to make the square and the circle ended up with some issues because the Vref was not correct. Now it is set to 0.55 in both motors and is running smooth. Plotted a square and a circle. The pen is unlevelled, maybe something under it will help. Claude insisted in using M5 to stop the pen lifter, but it is not necessary.
 - 11/23/2026: Trying to set up the pen writing, but the pen does not want to keep a continuous stay in the paper. I'll print a holder from another project to try it out. The Y axis was reversed, creating mirrored draws; fixed by setting `$3=2`.
 - 11/24/2026: Printed a new pen-holder and tested. Decided to buy a 180° servo (SG90) to replace the 360° MG90S. The 360° servo only controls speed, not position, so the pen lift needs timed moves (`M3 S… G4 P…`) that turn a different amount each time: the pen pressure changes across the page, the servo pushes the pen down, and the arm can even flip to the other side and reverse up/down. A 180° servo goes to an angle and holds it, so pen up/down become a single `M3 S<angle>` each. Until it arrives, I keep prototyping with the 360° one (pen up `M3 S150 G4 P0.25 M5`, pen down `M3 S60 G4 P0.4 M5`). When the SG90 is installed, don't use `M5` after pen up: the modified firmware cuts the signal on `M5`, and a 180° servo would go limp and drop the pen.
-- 11/27/2026: The SG90 arrived and it is much easier: each command goes to an angle and stays there. Pen up is `M3 S50` and pen down is `M3 S90`, with a short pause of 0.2 s after each (`G4 P0.2`) so the servo finishes moving before the plotter starts. No `M5` anymore. Updated the square and circle, the "Hello World!" and the converter with the new commands.
-
-**First plot:** date: &nbsp;&nbsp; what it drew: "Hello World!" &nbsp;&nbsp; how it turned out:
+- 11/27/2026: The SG90 arrived and it is much easier: each command goes to an angle and stays there. Pen up is `M3 S250` and pen down is `M3 S90`, with a short pause of 0.2 s after each (`G4 P0.2`) so the servo finishes moving before the plotter starts. No `M5` anymore. Updated the square and circle, the "Hello World!" and the converter with the new commands.
+- 11/28/2026: Finally the first plot; I made the board more even and used a gel pen. Not it is plotting, the pen just need to be more holded. I also modified the `G4 P0.2` to `G4 P0.4`.
+- 11/29/2026: Went back the the original pen holder 3D design, and closed the holes in the Pen Holder plate designs, since the previous one was making the pen loose. I watched the full set-up video now and saw that we need to send the `M3 S250` command, place the pen 1cm above the plate before we can start printing again. But I still had the problem of the uneven surface
+- 11/29/2026: Turns out the "SG90" they sent me is actually a 360° servo, the wrong motor. So I went back to the 360° configuration in everything (square and circle, "Hello World!", the benchmarks and the converter): pen up `M3 S150 G4 P0.25 M5` and pen down `M3 S60 G4 P0.4 M5`. With a 360° servo the `M5` is needed again, since it is what stops the rotation after the timed move. The up and down moves are still not always the same, so the pen pressure can change during long plots.
+- 12/01/2026: The right 180° servo finally arrived. Pen up is `M3 S90` and pen down is `M3 S250`, each followed by a 0.4 s pause (`G4 P0.4`) so the servo finishes moving before the plotter starts. No `M5` or `M2` anymore, since both cut the servo signal and the pen would drop. Every file now ends with `M3 S90`, so the pen stays up when the plot is done. Updated the square and circle, the "Hello World!", the benchmarks and the converter.
+  
+**First plot:** date: 11/28/2026 &nbsp;&nbsp; what it drew: "Hello World!" &nbsp;&nbsp; how it turned out: due to the uneveness of the surface, it was quite bended, but it works ok. The pen is sliding a little bit.
 
 **Photos / videos:**
-- 🎯 First plot (video!)
+🎯 First plot (video!)
+
+<video width="640" height="360" controls>
+  <source src="../images/first_plot.mp4" type="video/mp4">
+</video>
 
 ---
 
@@ -281,6 +289,13 @@ Pen Down: M3 S150; G4 P0.25; M5
 
 **What I did:**
 - 11/24/2026: The plan was to use vpype, but I wanted something simpler: just drop the SVG and get the G-code. Claude made a converter as a single web page (`software/svg2gcode.html`) that runs in the browser, with nothing to install. It shows a preview of the drawing inside the 160 x 180 mm area, with the pen-up moves dashed, the size and how long it will take. The pen commands are the ones from the 360° servo for now, and can be changed in the page when the SG90 arrives. Tested it and it worked.
+- 12/04/2026: The printings are okay after the 180 degree servo. However, the pen height needs to be adjusted. I am printing the calibration square at different heights and plotting some text to check which one is better. Sometimes the pen did not touch the paper and sometimes it hit too hard, leaving small marks before drawing properly. The problem was that the servo was holding the pen rigidly, so any unevenness in the board changed the pressure. The servo should only lift the pen, never push it down: the pen has to slide freely in the holder and rest on the paper by its own weight. The calibration that worked:
+  1. Send `M3 S250` (pen down).
+  2. Loosen the pen, let it rest on the paper by itself and tighten the clamp.
+  3. Send `M3 S90` (pen up) and check that the pen is about 2-3 mm above the paper.
+  4. Check that the servo arm does not touch the holder when the pen is down; if it does, move the servo horn one spline up.
+
+  Now the pressure is the same in the whole area and the pen lands softly, without the marks.
 
 **Workflow:**
 ```
@@ -291,17 +306,56 @@ Pen Down: M3 S150; G4 P0.25; M5
 ```
 
 **Pen tests:**
-| Pen | Speed | Pen pressure | Result |
-|---|---|---|---|
-| | | | |
+- Test 1:
+<img width = "500px" src="../images/test1.jpg">
+
+- Test 2:
+<img width = "500px" src="../images/test2.jpg">
+
+- Test 3:
+<img width = "500px" src="../images/test3.jpg">
+
+- Test 4 with Bic pen:
+<img width = "500px" src="../images/test4_bic.jpg">
+
+- Test 4 with Gel pen:
+<img width = "500px" src="../images/test4_gel.jpg">
+
+- Normal pen presented more legible results, but gel pen presented better color.
+
+### P8 — One-tool pipeline (no UGS)
+
+**Dates:** 12/01/2026 &nbsp;&nbsp; **Time spent:** &nbsp;&nbsp; **Cost this phase:** US$ 0
+
+**Goal:** Stop jumping between three programs (Inkscape → converter → UGS). Plot straight from the converter page.
+
+**What I did:**
+- 12/01/2026: The converter page now talks to the Arduino directly over USB (Web Serial, works in Chrome and Edge, nothing to install). It got a **Plotter** panel with Connect, jog arrows, Set origin here (same as UGS's Reset Zero), Pen up/down (using the pen commands from the settings), Unlock and a small GRBL console. Every drawing card has a **Plot** button that sends the G-code to GRBL, with a progress bar and the time left. **Pause** waits until the current line is finished and the pen is up, so the 360° servo is never left turning. **Stop** stops the machine right away (the pen may stay down, so click Pen up after). The page asks to keep the screen awake while plotting. The Download button is still there if I ever need UGS.
+- 12/01/2026: The page also accepts **PDF** files, for text. Write the text in Word/Docs with my font, save as PDF and drop it in: each page becomes a drawing card (up to 20 pages). The PDF is converted to SVG inside the browser with MuPDF (loaded from the internet the first time), with the letters turned into outlines. "Real size from the SVG" keeps the font size from the document. As part of this, the converter now also handles cloned elements (`<use>`, which is how PDFs place each letter, and Inkscape clones), and skips white or invisible shapes (like a PDF's white page background). Tested with a PDF in my font: it came out at the right size. Each letter is drawn as its outline (two lines around the stroke), because the font was made with Trace Bitmap. Also found that `font/test.ttf` has no á, ç or ã: they need to be added in FontForge.
+- (date): First test on the machine:
+
+**Workflow (new):**
+```
+1. Open software/svg2gcode.html in Chrome/Edge, close UGS, click Connect and pick the Arduino's port
+2. Lift the pen, jog to the front-left corner, click Set origin here
+3. Drop the SVG (drawings) or PDF (text written in Word/Docs with my font) and check the preview
+4. Click Plot (keep the tab open until it finishes)
+```
+
+**Tests:**
+| Test | Result |
+|---|---|
+| Connect, jog, Set origin, Pen up/down | |
+| Square and circle (same as with UGS?) | |
+| Pause → Resume mid-plot | |
+| Stop, then Pen up | |
+| Long plot (bench_3_hatch) | |
+| Text from a PDF in my font (size matches the document?) | |
 
 **Problems & fixes:**
 | Problem | Cause | Fix |
 |---|---|---|
 | | | |
-
-**Photos / videos:**
-- [ ] Pen test sheet
 
 ---
 
@@ -342,7 +396,7 @@ Pen Down: M3 S150; G4 P0.25; M5
 
 ---
 
-## P8 — Final testing & showcase
+## P9 — Final testing & showcase
 
 **Dates:** &nbsp;&nbsp; **Time spent:** &nbsp;&nbsp; **Cost this phase:**
 
@@ -361,9 +415,6 @@ Pen Down: M3 S150; G4 P0.25; M5
 - [ ] Machine "glamour shot"
 
 **What I'd do differently:**
--
-
-**What's next:** (multicolor? bigger area? laser module?)
 -
 
 **Quote for the article:**
