@@ -330,7 +330,7 @@ Pen Down: M3 S150; G4 P0.25; M5
 
 ### P8 — One-tool pipeline (no UGS)
 
-**Dates:** 12/01/2026 &nbsp;&nbsp; **Time spent:** &nbsp;&nbsp; **Cost this phase:** US$ 0
+**Dates:** 12/01/2026 → 12/05/2026 &nbsp;&nbsp; **Time spent:**4 days &nbsp;&nbsp; **Cost this phase:** US$ 0
 
 **Goal:** Stop jumping between three programs (Inkscape → converter → UGS). Plot straight from the converter page.
 
@@ -406,11 +406,12 @@ Software:
 
 ## P9 — Final testing & showcase
 
-**Dates:**12/05/2026 &nbsp;&nbsp; **Time spent:** &nbsp;&nbsp; **Cost this phase:**US$0
+**Dates:**12/05/2026 → 12/06/2026 &nbsp;&nbsp; **Time spent:**2 days &nbsp;&nbsp; **Cost this phase:**US$0
 
 **What I did:**
 - 12/05/2026: Lorem ipsum plot. On the right side the surface is still uneven.
 - 12/06/2026: Reliability plot, printing the sorghum paniocle as a technical draw. The surface is still uneven, resulting in weird plots in the right side.
+- 12/06/2026: Instead of the book cover cardboard, I used a clipboard and the unveness problems became better. It will be the solution.
 
 **Reliability test:** duration: 32 minutes &nbsp;&nbsp; problems found: The servo stopped mid-print due to powering issues, but it was fixed by moving the port to the back of the desktop and disabling the USB selective suspend
 
@@ -430,7 +431,13 @@ Software:
   <source src="../images/result_plot.mp4" type="video/mp4">
 </video>
 
-- Machine "glamour shot"
+- Machine "glamour shots"
+
+<img width = "500px" src="../images/final1.jpg">
+
+<img width = "500px" src="../images/final2.jpg">
+
+---
 
 **What I'd do differently:**
 - Search more about the font to not waste time making it to not be able to plot it without having to re-vectorize it.

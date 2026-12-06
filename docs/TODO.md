@@ -115,11 +115,11 @@ Goal: plot straight from [software/svg2gcode.html](../software/svg2gcode.html), 
 ## P9 — Final testing & showcase ✅
 - [X] Long reliability test: a plot of 30 minutes or more on an A4 page - A plot of a sorghum panicle as a technical drawing, with the writing using Hershey.
 - [X] Print a Lorem Ipsum paragraph in Hershey.
-- [ ] Fix any problems (slipping belt, loose screws, servo jitter, uneven surface).
-- [ ] Final photos for the article
+- [X] Fix any problems (slipping belt, loose screws, servo jitter, uneven surface).
+- [X] Final photos for the article
 
 ## P10 — Article
 - [ ] Keep BUILD_LOG.md up to date after every phase
-- [ ] Collect photos and videos in a single folder
+- [X] Collect photos and videos in a single folder
 - [ ] Write an outline from the log
 - [ ] Write a first draft, then edit and publish
