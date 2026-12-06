@@ -76,9 +76,9 @@ Goal: plot straight from [software/svg2gcode.html](../software/svg2gcode.html), 
 - [X] Test on the machine: Connect (close UGS first), jog, Set origin, Pen up/down, `$$` in the console
 - [X] Plot the square and circle from the page and compare it with the UGS plot
 - [X] Test Pause → Resume in the middle of a plot, and Stop (then Pen up)
-- [ ] Plot one long benchmark (`bench_3_hatch`) from the page with no errors
+- [X] Plot one long benchmark (`bench_3_hatch`) from the page with no errors
 - [X] Drop a **PDF** to plot its text: each page is converted to SVG in the browser (MuPDF), letters as outlines. Write the text in Word/Docs with my font → Save as PDF → drop it
-- [ ] Plot a PDF paragraph in a Hershey font with "Real size from the SVG" and check that the size matches the document
+- [X] Plot a PDF paragraph in a Hershey font with "Real size from the SVG" and check that the size matches the document
 
 ## F1 — Font: template
 - [X] Decide on the characters: A–Z, a–z, 0–9, accents (á à â ã é ê í ó ô õ ú ç), punctuation
@@ -113,9 +113,10 @@ Goal: plot straight from [software/svg2gcode.html](../software/svg2gcode.html), 
 - [X] Plot again until I'm happy with it
 
 ## P9 — Final testing & showcase ✅
-- [ ] Long reliability test: a plot of 30 minutes or more on an A4 page - A plot of a sorghum panicle as a technical drawing, with the writing using Hershey.
-- [ ] Fix any problems (slipping belt, loose screws, servo jitter)
-- [ ] Final photos and a timelapse video for the article
+- [X] Long reliability test: a plot of 30 minutes or more on an A4 page - A plot of a sorghum panicle as a technical drawing, with the writing using Hershey.
+- [X] Print a Lorem Ipsum paragraph in Hershey.
+- [ ] Fix any problems (slipping belt, loose screws, servo jitter, uneven surface).
+- [ ] Final photos for the article
 
 ## P10 — Article
 - [ ] Keep BUILD_LOG.md up to date after every phase

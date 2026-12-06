@@ -306,19 +306,24 @@ Pen Down: M3 S150; G4 P0.25; M5
 ```
 
 **Pen tests:**
-- Test 1:
+- Test 1
+  
 <img width = "500px" src="../images/test1.jpg">
 
-- Test 2:
+- Test 2
+  
 <img width = "500px" src="../images/test2.jpg">
 
-- Test 3:
+- Test 3
+  
 <img width = "500px" src="../images/test3.jpg">
 
-- Test 4 with Bic pen:
+- Test 4 with Bic pen
+  
 <img width = "500px" src="../images/test4_bic.jpg">
 
-- Test 4 with Gel pen:
+- Test 4 with Gel pen
+  
 <img width = "500px" src="../images/test4_gel.jpg">
 
 - Normal pen presented more legible results, but gel pen presented better color.
@@ -401,24 +406,33 @@ Software:
 
 ## P9 — Final testing & showcase
 
-**Dates:** &nbsp;&nbsp; **Time spent:** &nbsp;&nbsp; **Cost this phase:**
+**Dates:**12/05/2026 &nbsp;&nbsp; **Time spent:** &nbsp;&nbsp; **Cost this phase:**US$0
 
-**Reliability test:** duration: &nbsp;&nbsp; problems found:
+**What I did:**
+- 12/05/2026: Lorem ipsum plot. On the right side the surface is still uneven.
+- 12/06/2026: Reliability plot, printing the sorghum paniocle as a technical draw. The surface is still uneven, resulting in weird plots in the right side.
 
-**Final piece:**
-
-**Problems & fixes:**
-| Problem | Cause | Fix |
-|---|---|---|
-| | | |
+**Reliability test:** duration: 32 minutes &nbsp;&nbsp; problems found: The servo stopped mid-print due to powering issues, but it was fixed by moving the port to the back of the desktop and disabling the USB selective suspend
 
 **Photos / videos:**
-- [ ] Final piece
-- [ ] Timelapse
-- [ ] Machine "glamour shot"
+
+- Lorem ipsum
+  
+<img width = "500px" src="../images/lorem.jpg">
+
+- Final piece
+  
+<img width = "500px" src="../images/result_plot.jpg">
+
+- Short video
+  
+<video width="640" height="360" controls>
+  <source src="../images/result_plot.mp4" type="video/mp4">
+</video>
+
+- Machine "glamour shot"
 
 **What I'd do differently:**
--
-
-**Quote for the article:**
->
+- Search more about the font to not waste time making it to not be able to plot it without having to re-vectorize it.
+- Look closely at each material to no have to buy anything again.
+- Try harder to use every component, such as the original motherboard, all the motors and the axis. 

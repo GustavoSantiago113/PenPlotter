@@ -217,6 +217,15 @@
               <button id="pJobClose" title="Hide this panel">Close</button>
             </div>
           </div>
+
+          <div id="pResume" hidden>
+            <h3>Unfinished plot</h3>
+            <p class="hint" id="pResumeText"></p>
+            <div class="btns">
+              <button class="primary" id="pResumeGo" title="Plot the rest of the drawing, starting a few strokes before where it stopped">Resume</button>
+              <button id="pResumeDrop" title="Forget the unfinished plot">Discard</button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -1142,6 +1151,7 @@ const dev = {
   ready: false, version: 0, state: "Disconnected", wpos: null, wco: [0, 0, 0],
   queue: [], inflight: [], used: 0, // waiting to send / sent but not acknowledged
   job: null, wake: null, resetting: false,
+  resume: null, // where to restart an unfinished plot
 };
 
 const ALARMS = {
@@ -1149,7 +1159,11 @@ const ALARMS = {
   2: "Soft limit: the target is outside the travel ($130/$131). Check that the origin is set at the front-left corner.",
   3: "Reset while moving. Position may be lost: Unlock and set the origin again.",
 };
+// Errors 1, 2, 24 and 25 on lines the converter made mean GRBL got a garbled line (two lines run together or a
+// byte lost on the USB link): usually electrical noise or a 5 V dip when the servo moves.
+const GARBLED = "GRBL received a garbled line (a byte was lost on the USB link). Usually electrical noise or a 5 V dip from the servo; use Resume below to continue.";
 const ERRORS = {
+  1: GARBLED, 2: GARBLED, 24: GARBLED, 25: GARBLED,
   9: "Locked by an alarm. Click Unlock first.",
   15: "Jog target is outside the travel ($130/$131).",
   20: "Unsupported command.",
@@ -1356,24 +1370,43 @@ function sendConsole() {
 const isActive = (job) => ["running", "pausing", "paused"].includes(job.status);
 const clean = (l) => l.replace(/\([^)]*\)/g, "").replace(/;.*$/, "").replace(/\s+/g, "").toUpperCase();
 
-function startJob(entry) {
-  const r = entry.result;
-  if (!r || r.errors.length || !canControl() || dev.state !== "Idle") return;
-  const p = dev.wpos ? `X${fmt(dev.wpos[0])} Y${fmt(dev.wpos[1])}` : "unknown";
-  if (!confirm(`Plot "${entry.name}"?\n\n${fmt(r.width)} × ${fmt(r.height)} mm, about ${fmtTime(r.seconds)}.\n` +
-               `The pen should be up, and the origin (X0 Y0) set at the front-left corner.\nPen position now: ${p}`)) return;
-
+// The job's lines; boundary = the end of a pen-up sequence (a safe place to pause or resume from).
+function jobItems(r) {
   const cmds = r.gcode.split("\n").map(clean).filter(Boolean);
-  // Mark where each pen-up sequence ends: a safe place to pause (pen off the paper, servo stopped).
   const up = lines(readSettings().penUp).map(clean);
   const items = cmds.map((text) => ({ text, src: "job", boundary: false }));
   for (let i = 0; i + up.length <= cmds.length; i++)
     if (up.length && up.every((u, k) => cmds[i + k] === u)) items[i + up.length - 1].boundary = true;
+  return items;
+}
 
-  dev.job = { name: entry.name, total: items.length, done: 0, est: r.seconds,
+// resumeAt > 0: plot only from that line on (after the file's setup lines: units, absolute mode, pen up).
+function startJob(entry, resumeAt = 0) {
+  const r = entry.result;
+  if (!r || r.errors.length || !canControl() || dev.state !== "Idle") return;
+  const p = dev.wpos ? `X${fmt(dev.wpos[0])} Y${fmt(dev.wpos[1])}` : "unknown";
+  const all = jobItems(r);
+  const ask = resumeAt
+    ? `Resume "${entry.name}" from line ${resumeAt + 1} of ${all.length}?\n\n` +
+      `Don't move the paper: the origin must be where it was. The last few strokes before the stop are drawn again.\nPen position now: ${p}`
+    : `Plot "${entry.name}"?\n\n${fmt(r.width)} × ${fmt(r.height)} mm, about ${fmtTime(r.seconds)}.\n` +
+      `The pen should be up, and the origin (X0 Y0) set at the front-left corner.\nPen position now: ${p}`;
+  if (!confirm(ask)) return;
+
+  let items = all, base = 0;
+  if (resumeAt) {
+    const head = all.findIndex((it) => /^G0/.test(it.text));
+    const setup = all.slice(0, Math.max(head, 0)).map((it) => ({ ...it }));
+    items = setup.concat(all.slice(resumeAt));
+    base = resumeAt - setup.length;   // line in the whole file = base + line in this job
+  }
+  dev.resume = null;
+  dev.job = { name: entry.name, entry, all, base, total: items.length, done: 0,
+              est: r.seconds * items.length / all.length,
               start: performance.now(), pausedFor: 0, pausedAt: 0, status: "running", atBoundary: true, holdFeed: false };
   dev.queue.push(...items);
-  logLine(`Plotting ${entry.name} (${items.length} lines)…`, "info");
+  logLine(resumeAt ? `Resuming ${entry.name} from line ${resumeAt + 1} (${items.length} lines)…`
+                   : `Plotting ${entry.name} (${items.length} lines)…`, "info");
   if (navigator.wakeLock) navigator.wakeLock.request("screen").then((w) => { dev.wake = w; }, () => {});
   pump();
   updatePlotter();
@@ -1420,6 +1453,18 @@ async function stopNow(reason) {
   updatePlotter();
 }
 
+// Where to restart an unfinished job: two pen-up points before the last line GRBL confirmed.
+// (A garbled line can make GRBL's answers lag behind the lines sent, so go back a little further.)
+function resumePoint(job) {
+  if (!job.entry || !job.all) return null;
+  const confirmed = Math.max(job.base + job.done, 0);
+  let at = 0, seen = 0;
+  for (let i = Math.min(confirmed, job.all.length) - 1; i >= 0; i--)
+    if (job.all[i].boundary && ++seen === 2) { at = i + 1; break; }
+  if (at <= 0) return null;
+  return { entry: job.entry, at, confirmed, total: job.all.length };
+}
+
 function endJob(status, why) {
   const job = dev.job;
   job.status = status;
@@ -1427,6 +1472,7 @@ function endJob(status, why) {
   const took = fmtTime((job.end - job.start - job.pausedFor) / 1000);
   if (status === "done") logLine(`Finished ${job.name} in ${took}.`, "info");
   else logLine(`Plot ${status}${why ? ": " + why : ""} after ${job.done} of ${job.total} lines.`, "err");
+  dev.resume = status === "done" ? null : resumePoint(job);
   if (dev.wake) { dev.wake.release().catch(() => {}); dev.wake = null; }
   updatePlotter();
 }
@@ -1470,6 +1516,14 @@ function updatePlotter() {
     $("pPause").hidden = $("pStop").hidden = !busy;
     $("pJobClose").hidden = busy;
   }
+
+  const rs = dev.resume;
+  $("pResume").hidden = !rs || busy;
+  if (rs && !busy) {
+    $("pResumeText").textContent = `"${rs.entry.name}" stopped after line ${rs.confirmed} of ${rs.total}. ` +
+      `Resume plots from line ${rs.at + 1}, a couple of strokes earlier, so nothing is missed. Don't move the paper.`;
+    $("pResumeGo").disabled = !(ctl && dev.state === "Idle" && rs.entry.result && !rs.entry.result.errors.length);
+  }
 }
 
 if (!("serial" in navigator)) $("pNoSerial").hidden = false;
@@ -1502,6 +1556,8 @@ $("pSend").onclick = sendConsole;
 $("pCmd").addEventListener("keydown", (e) => { if (e.key === "Enter") sendConsole(); });
 $("pPause").onclick = togglePause;
 $("pStop").onclick = () => stopNow();
+$("pResumeGo").onclick = () => dev.resume && startJob(dev.resume.entry, dev.resume.at);
+$("pResumeDrop").onclick = () => { dev.resume = null; updatePlotter(); };
 $("pJobClose").onclick = () => { if (!(dev.job && isActive(dev.job))) { dev.job = null; updatePlotter(); } };
 window.addEventListener("beforeunload", (e) => { if (dev.job && isActive(dev.job)) e.preventDefault(); });
 
