@@ -20,13 +20,13 @@
 
 | | |
 |---|---|
-| Total time spent | |
-| Total cost | |
-| Kobra parts reused | |
-| Total print time / filament used | |
-| Drawing area achieved | |
-| Max reliable speed | |
-| Best pen | |
+| Total time spent | 45 days |
+| Total cost | US$ 35.38 |
+| Kobra parts reused | Extrusion, power source, motors, nuts and screws, wheel kit, GT2 belt and pulley, Idler pulley |
+| Total print time / filament used | 11 parts, ~191 g, ~6 h 40 min |
+| Drawing area achieved | 180 x 160 mm (Y x X) |
+| Max reliable speed | F4000 |
+| Best pen | Any of them, but the gel generate more beautiful results |
 
 ---
 
@@ -276,7 +276,7 @@ Pen Down: M3 S150; G4 P0.25; M5
 🎯 First plot (video!)
 
 <video width="640" height="360" controls>
-  <source src="../images/first_plot.mp4" type="video/mp4">
+  <source src="../images/first_plot_small.mp4" type="video/mp4">
 </video>
 
 ---
@@ -428,7 +428,7 @@ Software:
 - Short video
   
 <video width="640" height="360" controls>
-  <source src="../images/result_plot.mp4" type="video/mp4">
+  <source src="../images/result_plot_small.mp4" type="video/mp4">
 </video>
 
 - Machine "glamour shots"

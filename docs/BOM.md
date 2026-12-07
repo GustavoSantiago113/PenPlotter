@@ -81,6 +81,6 @@ The part list follows the designer's original BOM for the Writing Machine V2.0. 
 
 | | Amount |
 |---|---|
-| Spent on parts to buy | |
-| Value saved by reusing Kobra parts (estimate) | |
-| **Total project cost** | |
+| Spent on parts to buy | US$ 35.38 |
+| Value saved by reusing Kobra parts (estimate) | US$ 60 |
+| **Total project cost** | US$95.38 |

@@ -119,7 +119,7 @@ Goal: plot straight from [software/svg2gcode.html](../software/svg2gcode.html), 
 - [X] Final photos for the article
 
 ## P10 — Article
-- [ ] Keep BUILD_LOG.md up to date after every phase
+- [X] Keep BUILD_LOG.md up to date after every phase
 - [X] Collect photos and videos in a single folder
-- [ ] Write an outline from the log
+- [X] Write an outline from the log: [ARTICLE_OUTLINE.md](ARTICLE_OUTLINE.md)
 - [ ] Write a first draft, then edit and publish
