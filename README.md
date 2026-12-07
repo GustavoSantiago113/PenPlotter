@@ -23,9 +23,9 @@ The bed of my Anycubic Kobra Go broke. I took the printer apart, and I was left 
 
 This is the result, plotting a sorghum panicle as a technical drawing:
 
-[![Watch the plotter drawing the sorghum panicle](images/result_plot.jpg)](images/result_plot_small.mp4)
+![Watch the plotter drawing the sorghum panicle](images/result_plot.jpg)
 
-*Click the image to watch the video.*
+https://github.com/user-attachments/assets/851f7920-b980-4ea4-91ba-a6eb221ed177
 
 In this article you'll find:
 
@@ -186,9 +186,9 @@ In practice, the fastest speed that still gives clean lines is **F4000**.
 
 The first real plot was on **2026-11-28**: "Hello World!" with a gel pen. The surface was uneven and the pen holder was still loose, because the nuts on the wheels were not tight, so the text came out bent. But it worked.
 
-[![Watch the first plot](images/assembled.jpg)](images/first_plot_small.mp4)
+[![Watch the first plot](images/assembled.jpg)]
 
-*Click the image to watch the first plot.*
+https://github.com/user-attachments/assets/fe32e174-0ed5-403d-97d8-9a628aa6830a
 
 ---
 
@@ -316,7 +316,7 @@ The final piece is a **sorghum panicle as a technical drawing**, with labels in 
 
 [![Watch the sorghum plot](images/final2.jpg)](images/result_plot_small.mp4)
 
-*Click the image to watch the plotter drawing it.*
+https://github.com/user-attachments/assets/851f7920-b980-4ea4-91ba-a6eb221ed177
 
 During the long plot, the servo stopped in the middle. The cause was USB power: the computer was putting the USB port to sleep. Using a port on the back of the computer and turning off **USB selective suspend** in the Windows power settings fixed it.
 
