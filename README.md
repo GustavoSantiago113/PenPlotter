@@ -361,7 +361,7 @@ During the long plot, the servo stopped in the middle. The cause was USB power: 
 |---|---|
 | [software/](software/) | [svg2gcode.html](software/svg2gcode.html), the converter and plotter page, and the script that builds its single-line fonts |
 | [gcode/](gcode/) | Test files: square and circle, "Hello World!", and the benchmark sheets for line art, text, hatch fills, pens and speeds |
-| [drawings/sorghum/](drawings/sorghum/) | The sorghum panicle drawing and the scripts that made it |
+| [drawings/](drawings/) | Technical drawings made from reference pictures, the shared `plotkit` helpers and a template for new ones |
 | [font/](font/) | My handwriting font (FontForge project and `.ttf`) and the template |
 | [docs/](docs/) | The project notes: [BUILD_LOG.md](docs/BUILD_LOG.md), [BOM.md](docs/BOM.md), [TIMELINE.md](docs/TIMELINE.md), [TODO.md](docs/TODO.md) |
 | [images/](images/) | Photos and videos |

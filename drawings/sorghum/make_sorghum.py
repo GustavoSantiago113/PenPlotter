@@ -6,21 +6,22 @@
 Everything is drawn with single lines (no fills) and the text uses Hershey Sans, so it plots with one
 pen line per stroke. Plot with "Real size from the SVG" so 1 mm in the file is 1 mm on paper.
 
-Run:  python drawings/sorghum/make_sorghum.py
+Run:  python -B drawings/sorghum/make_sorghum.py
 """
 import math
 import random
 import sys
 from pathlib import Path
 
-HERE = Path(__file__).parent
-sys.path.insert(0, str(HERE.parents[1] / "software"))
-sys.path.insert(0, str(HERE))
-from build_fonts import FONTS, load  # noqa: E402  (Hershey font loader shared with the converter)
+import cv2
+import numpy as np
 
-W, H = 160.0, 180.0           # sheet = plotter area, mm
-BORDER = 5.0                  # frame inset
-TB_TOP = 21.0                 # top of the title block
+HERE = Path(__file__).parent
+sys.path.insert(0, str(HERE.parent))           # drawings/ -> plotkit
+from plotkit import (BORDER, W, Sheet, arrow, balloon, catmull, centerline, dim_linear, ellipse,  # noqa: E402
+                     frame, inside, leader, offset_closed, runs_outside)
+from plotkit.trace import load_mask, trace  # noqa: E402
+
 
 # Typical grain-sorghum panicle and grain, real size in mm.
 PANICLE_L = 200.0             # panicle length (lowest branch node to the tip)
@@ -31,217 +32,12 @@ GRAIN_L, GRAIN_W, GRAIN_T = 4.0, 3.5, 2.5
 EMBRYO_L, EMBRYO_W = 2.2, 1.3
 CUT_T = 0.55                  # section A-A height, as a fraction of the panicle length
 
-# ---------------------------------------------------------------- font
-_font = load(FONTS["sans"][0])
-GLYPHS = {}
-for ch, (adv, data) in _font["glyphs"].items():
-    strokes = []
-    for s in data.split(";") if data else []:
-        v = [float(t) for t in s.split()]
-        strokes.append(list(zip(v[0::2], v[1::2])))
-    GLYPHS[ch] = (adv, strokes)
-CAP = 662.0  # cap height of Hershey Sans in font units
-
-
-def text_width(s, h):
-    return sum(GLYPHS.get(c, (_font["adv"], []))[0] for c in s) * h / CAP
-
-
-# ---------------------------------------------------------------- sheet (drawing coordinates: mm, y up)
-class Sheet:
-    def __init__(self):
-        self.strokes = []
-
-    def add(self, pts):
-        pts = [tuple(p) for p in pts]
-        if len(pts) > 1:
-            self.strokes.append(pts)
-
-    def line(self, a, b):
-        self.add([a, b])
-
-    def text(self, s, x, y, h, angle=0.0, align="left"):
-        """Hershey text, baseline at (x, y), cap height h; angle in degrees (90 = reads upwards)."""
-        w = text_width(s, h)
-        k = h / CAP
-        dx = {"left": 0, "center": -w / 2, "right": -w}[align]
-        ca, sa = math.cos(math.radians(angle)), math.sin(math.radians(angle))
-        cur = 0.0
-        for c in s:
-            adv, strokes = GLYPHS.get(c, (_font["adv"], []))
-            for st in strokes:
-                pts = []
-                for gx, gy in st:
-                    u, v = dx + cur + gx * k, gy * k
-                    pts.append((x + u * ca - v * sa, y + u * sa + v * ca))
-                self.add(pts)
-            cur += adv * k
-
-    def wrap(self, s, x, y, h, max_w, lead=1.7):
-        line_ = ""
-        for word in s.split():
-            test = line_ + " " + word if line_ else word
-            if line_ and text_width(test, h) > max_w:
-                self.text(line_, x, y, h)
-                y -= h * lead
-                line_ = "   " + word
-            else:
-                line_ = test
-        if line_:
-            self.text(line_, x, y, h)
-        return y - h * lead
-
-    def svg(self, path):
-        out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W:g}mm" height="{H:g}mm" viewBox="0 0 {W:g} {H:g}">',
-               '<g fill="none" stroke="#000" stroke-width="0.3" stroke-linecap="round" stroke-linejoin="round">']
-        for s in self.strokes:
-            for x, y in s:
-                assert -0.01 <= x <= W + 0.01 and -0.01 <= y <= H + 0.01, f"outside the sheet: {x:.1f}, {y:.1f}"
-            out.append('<path d="M' + " L".join(f"{x:.2f} {H - y:.2f}" for x, y in s) + '"/>')
-        out.append("</g></svg>")
-        path.write_text("\n".join(out) + "\n", encoding="utf-8")
-        length = sum(math.dist(a, b) for s in self.strokes for a, b in zip(s, s[1:]))
-        lifts = len(self.strokes)
-        minutes = (length / 4000 + lifts * 1.0 / 60)  # F4000 + ~1 s per pen up/down
-        print(f"{path.name}: {lifts} lines, {length / 1000:.1f} m of ink, roughly {minutes:.0f} min to plot")
-
-
-# ---------------------------------------------------------------- geometry helpers
-def ellipse(cx, cy, rx, ry, rot=0.0, n=None, a0=0.0):
-    n = n or max(12, int(2 * math.pi * max(rx, ry) / 0.4))
-    c, s = math.cos(rot), math.sin(rot)
-    pts = []
-    for i in range(n + 1):
-        t = a0 + 2 * math.pi * i / n
-        x, y = rx * math.cos(t), ry * math.sin(t)
-        pts.append((cx + x * c - y * s, cy + x * s + y * c))
-    return pts
-
-
-def dashed(pts, pattern):
-    """Split a polyline into dashes; pattern = [dash, gap, dash, gap, ...] in mm."""
-    out, cur, i, left, on = [], [pts[0]], 0, pattern[0], True
-    for a, b in zip(pts, pts[1:]):
-        seg = math.dist(a, b)
-        pos = 0.0
-        while seg - pos > left:
-            pos += left
-            p = (a[0] + (b[0] - a[0]) * pos / seg, a[1] + (b[1] - a[1]) * pos / seg)
-            if on:
-                cur.append(p)
-                out.append(cur)
-            cur = [p]
-            i = (i + 1) % len(pattern)
-            left, on = pattern[i], not on
-        left -= seg - pos
-        if on:
-            cur.append(b)
-        else:
-            cur = [b]
-    if on and len(cur) > 1:
-        out.append(cur)
-    return out
-
-
-CENTER = [6, 1.2, 0.8, 1.2]   # long dash - dot (centre lines)
-
-
-def centerline(sh, a, b):
-    for d in dashed([a, b], CENTER):
-        sh.add(d)
-
-
-def arrow(sh, tip, direction, size=2.2):
-    """Closed arrowhead (outline) at tip, pointing along direction."""
-    dx, dy = direction
-    L = math.hypot(dx, dy)
-    dx, dy = dx / L, dy / L
-    bx, by = tip[0] - dx * size, tip[1] - dy * size
-    w = size * 0.18
-    sh.add([tip, (bx - dy * w, by + dx * w), (bx + dy * w, by - dx * w), tip])
-
-
-def dim_linear(sh, p1, p2, offset, label, h=2.5, shift=0.0):
-    """Dimension between p1 and p2, with the dimension line moved by `offset` (vector, mm)."""
-    ox, oy = offset
-    on = math.hypot(ox, oy)
-    ux, uy = ox / on, oy / on
-    gap, over = 1.0, 1.5
-    q1 = (p1[0] + ox, p1[1] + oy)
-    q2 = (p2[0] + ox, p2[1] + oy)
-    for p, q in ((p1, q1), (p2, q2)):
-        sh.line((p[0] + ux * gap, p[1] + uy * gap), (q[0] + ux * over, q[1] + uy * over))
-    sh.line(q1, q2)
-    arrow(sh, q1, (q1[0] - q2[0], q1[1] - q2[1]))
-    arrow(sh, q2, (q2[0] - q1[0], q2[1] - q1[1]))
-    ang = math.degrees(math.atan2(q2[1] - q1[1], q2[0] - q1[0]))
-    if ang > 90 or ang <= -90:
-        ang += 180
-    mx, my = (q1[0] + q2[0]) / 2, (q1[1] + q2[1]) / 2
-    mx += shift * math.cos(math.radians(ang))
-    my += shift * math.sin(math.radians(ang))
-    # text sits on the side of the line facing away from the object ("above" the line when read)
-    nx, ny = -math.sin(math.radians(ang)), math.cos(math.radians(ang))
-    sh.text(label, mx + nx * 1.0, my + ny * 1.0, h, angle=ang, align="center")
-
-
-def leader(sh, target, elbow, label, h=2.5, side="right"):
-    """Leader line with an arrow on the feature and a short shoulder under the label."""
-    sh.line(elbow, target)
-    arrow(sh, target, (target[0] - elbow[0], target[1] - elbow[1]), size=1.8)
-    w = text_width(label, h)
-    if side == "right":
-        sh.line(elbow, (elbow[0] + w + 1, elbow[1]))
-        sh.text(label, elbow[0] + 0.5, elbow[1] + 0.8, h)
-    else:
-        sh.line(elbow, (elbow[0] - w - 1, elbow[1]))
-        sh.text(label, elbow[0] - 0.5, elbow[1] + 0.8, h, align="right")
-
-
-def hatch_poly(poly, spacing, angle_deg):
-    """Zigzag hatch inside a closed polygon (convex enough for one span per line); one polyline."""
-    a = math.radians(angle_deg)
-    ca, sa = math.cos(a), math.sin(a)
-    R = [(x * ca + y * sa, -x * sa + y * ca) for x, y in poly]
-    ys = [p[1] for p in R]
-    pts, row = [], 0
-    y = min(ys) + spacing / 2
-    while y < max(ys):
-        xs = []
-        for (x1, y1), (x2, y2) in zip(R, R[1:] + R[:1]):
-            if (y1 <= y < y2) or (y2 <= y < y1):
-                xs.append(x1 + (y - y1) * (x2 - x1) / (y2 - y1))
-        if len(xs) >= 2:
-            seg = [(min(xs), y), (max(xs), y)]
-            pts += seg if row % 2 == 0 else seg[::-1]
-            row += 1
-        y += spacing
-    return [(x * ca - y * sa, x * sa + y * ca) for x, y in pts]
-
-
-def frame(sh, title, subtitle, scale, sheet_no):
-    x0, y0, x1, y1 = BORDER, BORDER, W - BORDER, H - BORDER
-    sh.add([(x0, y0), (x1, y0), (x1, y1), (x0, y1), (x0, y0)])
-    sh.line((x0, TB_TOP), (x1, TB_TOP))
-    cells = [x0, 88.0, 112.0, 134.0, x1]
-    for x in cells[1:-1]:
-        sh.line((x, y0), (x, TB_TOP))
-    fit = lambda t, h, room: min(h, h * room / text_width(t, h))
-    sh.text(title, x0 + 2, 13.5, fit(title, 3.5, cells[1] - x0 - 4))
-    sh.text(subtitle, x0 + 2, 8.0, fit(subtitle, 2.2, cells[1] - x0 - 4))
-    for (xa, xb), (head, value) in zip(zip(cells[1:], cells[2:]), (("SCALE", scale), ("UNITS", "mm"), ("SHEET", sheet_no))):
-        sh.text(head, xa + 1.5, 16.8, 1.8)
-        sh.text(value, (xa + xb) / 2, 8.5, fit(value, 3.5, xb - xa - 3), align="center")
-
 
 # ---------------------------------------------------------------- traced from the botanical plate
 # reference_kaffir.png: the Kaffir panicle and three views of its spikelet, from a plate of the sorghum races.
 # The spikelets and the stalk are traced line by line (centre lines). The head's texture of small "o"
 # grains is too small in the scan to trace, so the clear "o"s are kept where they are and the rest are
 # redrawn as small o/c marks wherever the plate is dark (same clusters and gaps as the plate).
-import cv2                    # noqa: E402
-import numpy as np            # noqa: E402
-from trace import dots, length, load_mask, trace  # noqa: E402
 
 rng = random.Random(7)
 REF = HERE / "reference_kaffir.png"
@@ -311,78 +107,6 @@ def grain_outline(gx, gy, a, b, k=0.12, n=240):
     """Caryopsis seen from the front: broad rounded apex, a little narrower towards the base."""
     return [(gx + a * math.sin(t) * (1 + k * math.cos(t)) / (1 + 0.4 * k), gy + b * math.cos(t))
             for t in (2 * math.pi * i / n for i in range(n + 1))]
-
-
-# ================================================================= helpers for the grain views
-def catmull(pts, closed=False, n=12):
-    """Smooth Catmull-Rom curve through the points."""
-    P = list(pts)
-    if closed:
-        ext = P + P[:3]
-    else:
-        ext = [(2 * P[0][0] - P[1][0], 2 * P[0][1] - P[1][1])] + P + [(2 * P[-1][0] - P[-2][0], 2 * P[-1][1] - P[-2][1])]
-    out = []
-    for i in range(len(ext) - 3):
-        p0, p1, p2, p3 = ext[i:i + 4]
-        for j in range(n):
-            t = j / n
-            out.append(tuple(0.5 * (2 * p1[d] + (-p0[d] + p2[d]) * t + (2 * p0[d] - 5 * p1[d] + 4 * p2[d] - p3[d]) * t * t
-                                    + (-p0[d] + 3 * p1[d] - 3 * p2[d] + p3[d]) * t ** 3) for d in (0, 1)))
-    out.append(out[0] if closed else ext[-2])
-    return out
-
-
-def inside(poly, x, y):
-    c = False
-    for (x1, y1), (x2, y2) in zip(poly, poly[1:] + poly[:1]):
-        if (y1 > y) != (y2 > y) and x < x1 + (y - y1) * (x2 - x1) / (y2 - y1):
-            c = not c
-    return c
-
-
-def offset_closed(pts, d):
-    """Closed curve moved inwards by d (for a roughly convex outline)."""
-    area = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(pts, pts[1:]))
-    sgn = 1 if area > 0 else -1
-    out = []
-    n = len(pts) - 1
-    for i in range(n):
-        a, b = pts[i - 1], pts[(i + 1) % n]
-        tx, ty = b[0] - a[0], b[1] - a[1]
-        L = math.hypot(tx, ty) or 1
-        out.append((pts[i][0] - sgn * ty / L * d, pts[i][1] + sgn * tx / L * d))
-    m = len(out)
-    for _ in range(3):      # smooth: removes the small loop an offset makes at a concave notch
-        out = [tuple(sum(out[(i + j) % m][c] for j in range(-4, 5)) / 9 for c in (0, 1)) for i in range(m)]
-    return out + [out[0]]
-
-
-def runs_outside(pts, poly):
-    """Parts of a polyline outside a polygon."""
-    out, cur = [], []
-    for p in pts:
-        if inside(poly, *p):
-            if len(cur) > 1:
-                out.append(cur)
-            cur = []
-        else:
-            cur.append(p)
-    if len(cur) > 1:
-        out.append(cur)
-    if len(out) > 1 and pts[0] == pts[-1] and out[0][0] == pts[0] and out[-1][-1] == pts[-1]:
-        out[0] = out.pop() + out[0]
-    return out
-
-
-def balloon(sh, target, centre, num, r=2.0):
-    """Item number in a circle, with a leader ending in a dot on the part."""
-    cx, cy = centre
-    d = math.dist(target, centre)
-    e = (cx + (target[0] - cx) * r / d, cy + (target[1] - cy) * r / d)
-    sh.line(e, target)
-    sh.add(ellipse(target[0], target[1], 0.3, 0.3, n=8))
-    sh.add(ellipse(cx, cy, r, r, n=36))
-    sh.text(str(num), cx, cy - 1.0, 2.0, align="center")
 
 
 # ================================================================= the sheet
